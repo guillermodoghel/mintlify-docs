@@ -281,6 +281,15 @@
             "group": "Archivo",
             "pages": [
               {
+                "group": "Diciembre 2026",
+                "pages": [
+                  "es/newsletter/archivo/2026-12",
+                  "es/newsletter/notas/factura-electronica-cambios-arca-diciembre-evitar-rechazos-2026-12-01",
+                  "es/newsletter/notas/coparticipacion-noviembre-cae-iva-13-meses-en-baja-2026-12-01",
+                  "es/newsletter/notas/solvencia-aduanera-prorroga-18-diciembre-rg-5930-2026-12-01"
+                ]
+              },
+              {
                 "group": "Noviembre 2026",
                 "pages": [
                   "es/newsletter/archivo/2026-11",
