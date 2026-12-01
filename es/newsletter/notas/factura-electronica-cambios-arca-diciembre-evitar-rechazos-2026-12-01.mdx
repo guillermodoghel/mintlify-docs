@@ -1,0 +1,121 @@
+---
+title: "Factura electrónica: qué cambia en ARCA desde diciembre y cómo evitar rechazos"
+description: "ARCA modifica la emisión de facturas electrónicas desde diciembre. Qué datos conviene revisar, qué errores pueden generar rechazos y un checklist para adaptar tus comprobantes a tiempo."
+date: "2026-12-01"
+category: "facturacion"
+impact: "alto"
+impact_note: "Antes de emitir en diciembre, revisá que los datos de tus clientes en Facturear estén completos y correctos, sobre todo la identificación y la condición fiscal del receptor. Con datos incompletos o inconsistentes, ARCA puede rechazar el comprobante y no otorgar el CAE."
+sources: ["iProfesional"]
+tag: "Impacta"
+---
+
+{/* newsletter:impact:start */}
+<Warning title="Impacta en Facturear">
+{"Antes de emitir en diciembre, revisá que los datos de tus clientes en Facturear estén completos y correctos, sobre todo la identificación y la condición fiscal del receptor. Con datos incompletos o inconsistentes, ARCA puede rechazar el comprobante y no otorgar el CAE."} [Ver todas las novedades que impactan](/es/newsletter/impacto-facturear).
+</Warning>
+{/* newsletter:impact:end */}
+
+ARCA cambia las condiciones para emitir facturas electrónicas desde diciembre. El cambio apunta a los datos que el comprobante debe informar de manera obligatoria. Si falta alguno o es inconsistente, la factura puede ser **rechazada**. Sin factura válida no hay CAE, y sin CAE la operación queda sin respaldo fiscal.
+
+En esta nota te explicamos qué implica el cambio para la operatoria diaria, dónde suelen originarse los rechazos y qué conviene revisar antes de que la exigencia empiece a aplicarse.
+
+<Info>
+Al momento de publicar esta nota, la información difundida no detalla el número de resolución general que formaliza el cambio. Te recomendamos consultar la norma en el Boletín Oficial y en el sitio de ARCA para confirmar los campos exigidos y la fecha exacta de aplicación en tu caso.
+</Info>
+
+## Qué cambia en la práctica
+
+La factura electrónica pasa a funcionar cada vez más como una fuente de información para el fisco, y no solo como respaldo de una venta. Por eso ARCA endurece los controles sobre los datos informados. Lo que antes podía cargarse de manera incompleta o genérica ahora puede bloquear la emisión.
+
+Este cambio tiene dos consecuencias para quien factura:
+
+- **El control se hace en el momento de la emisión.** El sistema valida el comprobante antes de otorgar el CAE. Si algo no cierra, la factura no se emite y hay que corregirla y volver a enviarla.
+- **El problema suele estar en los datos de base.** La mayoría de los rechazos no se deben a errores de cálculo. Vienen de padrones de clientes desactualizados, datos mal cargados o configuraciones que nadie revisó en años.
+
+## Dónde suelen originarse los rechazos
+
+La siguiente tabla agrupa los puntos críticos que conviene revisar. No es un listado oficial de los nuevos campos obligatorios. Son las áreas donde un dato faltante o inconsistente puede frenar la emisión.
+
+| Área | Qué revisar | Riesgo si falla |
+|---|---|---|
+| Identificación del receptor | CUIT, CUIL o DNI correctos y completos | Rechazo o comprobante emitido a un sujeto equivocado |
+| Condición fiscal del receptor | Coherencia entre la condición del cliente y el tipo de comprobante (A, B, C) | Rechazo por inconsistencia |
+| Datos del emisor | Punto de venta habilitado y actividad declarada | Imposibilidad de obtener CAE |
+| Importes | Que subtotales, impuestos y total cierren entre sí | Rechazo por diferencias de cálculo |
+| Fechas | Fecha del comprobante y del servicio dentro de los rangos permitidos | Rechazo por fecha fuera de término |
+
+<Warning>
+Si dejás la revisión para el día en que necesitás facturar, un rechazo puede demorar el cobro. En empresas con alto volumen de comprobantes, un error en el padrón de clientes puede trabar decenas de facturas a la vez.
+</Warning>
+
+## Checklist para adaptarte a tiempo
+
+<Steps>
+  <Step title="Depurá el padrón de clientes">
+    Revisá que cada cliente tenga su identificación fiscal cargada y verificada. Eliminá registros duplicados y completá los datos faltantes. Empezá por los clientes a los que más facturás.
+  </Step>
+  <Step title="Confirmá la condición fiscal de cada receptor">
+    Verificá si cada cliente es responsable inscripto, monotributista, exento o consumidor final. Esa condición define qué tipo de comprobante corresponde. Un cliente que cambió de régimen y sigue cargado con la condición vieja es una fuente típica de errores.
+  </Step>
+  <Step title="Revisá la configuración del emisor">
+    Controlá que tus puntos de venta estén habilitados para factura electrónica y que tus datos fiscales en ARCA estén actualizados.
+  </Step>
+  <Step title="Hacé pruebas antes de la fecha de aplicación">
+    Emití comprobantes en un entorno de prueba o con clientes de bajo riesgo para detectar errores de validación antes de que se vuelvan bloqueantes.
+  </Step>
+  <Step title="Definí un circuito para los rechazos">
+    Establecé quién revisa un comprobante rechazado, cómo se corrige y en qué plazo. Si tercerizás la facturación, acordalo con tu contador.
+  </Step>
+</Steps>
+
+### Recomendaciones según tu perfil
+
+**Monotributistas.** Aunque emitan comprobantes tipo C, también deben identificar bien al receptor. Si facturan a empresas, estas suelen exigir datos completos para computar el gasto.
+
+**Empresas.** El foco está en el volumen. Conviene que el área administrativa audite el maestro de clientes y no que cada vendedor cargue datos a su criterio.
+
+**Contadores.** Es un buen momento para enviar a la cartera de clientes un recordatorio con el checklist. Así evitan consultas urgentes cuando aparezcan los rechazos.
+
+## ¿Qué cambia en Facturear?
+
+**Sí, hay impacto.** El cambio afecta directamente la emisión de comprobantes y, por lo tanto, la operatoria diaria en la plataforma.
+
+Facturear se conecta con los servicios de ARCA para obtener el CAE. Si ARCA modifica las validaciones, los comprobantes que no cumplan con los nuevos requisitos serán rechazados en el momento de la emisión. La integración se adapta a lo que exige el organismo. Lo que depende de vos es la calidad de los datos que cargás.
+
+Por eso te recomendamos que, antes de diciembre:
+
+- Revises la ficha de cada cliente en Facturear y completes la identificación fiscal y la condición frente al impuesto.
+- Prestes atención a los mensajes de error al emitir. Indican qué dato provocó el rechazo y te permiten corregirlo antes de reintentar.
+- Consultes con tu contador si tenés dudas sobre qué tipo de comprobante corresponde a un cliente en particular.
+
+Cuando ARCA publique la norma con el detalle definitivo de los campos obligatorios, vamos a actualizar esta información.
+
+{/* newsletter:cta:start */}
+<div className="not-prose fa-cta" data-fa-cta="general">
+  <p className="fa-cta-title">{"Facturá en ARCA sin entrar a ARCA"}</p>
+  <p className="fa-cta-text">{"Conectás tu CUIT en 5 minutos y facturás desde la web, por WhatsApp o con un Excel. Empezás con 14 días del plan Pro, sin tarjeta."}</p>
+  <div className="fa-cta-actions">
+    <a className="fa-cta-button" href="https://www.facture.ar/auth/signin?utm_source=docs&utm_medium=referral&utm_campaign=novedades-facturacion&utm_content=general">{"Crear cuenta gratis"} →</a>
+  </div>
+</div>
+{/* newsletter:cta:end */}
+
+{/* newsletter:related:start */}
+<div className="not-prose fa-related">
+  <p className="fa-related-head">{"Más sobre Facturación electrónica"}</p>
+  <ul>
+    <li><a href="/es/newsletter/notas/directores-deben-facturar-honorarios-monotributo-iva-2026-10-29">{"Directores de sociedades ya deben facturar sus honorarios: guía práctica para monotributistas e inscriptos en IVA"}</a> <span className="fa-date" data-date="2026-10-29">{"29 oct"}</span></li>
+    <li><a href="/es/newsletter/notas/factura-electronica-obligatoria-monotributo-social-promovido-2026-10-06">{"Monotributo Social y promovidos: la factura electrónica será obligatoria desde el 1° de noviembre de 2026"}</a> <span className="fa-date" data-date="2026-10-06">{"6 oct"}</span></li>
+    <li><a href="/es/newsletter/notas/exclusion-bancos-factura-credito-electronica-mipyme-2026-10-02">{"ARCA excluye a bancos no considerados grandes empresas del régimen de FCE MiPyME"}</a> <span className="fa-date" data-date="2026-10-02">{"2 oct"}</span></li>
+    <li><a href="/es/newsletter/notas/arca-fecha-limite-cambios-facturas-electronicas-2026-09-19">{"ARCA fijó fecha límite para adaptar las facturas electrónicas: qué cambios aplicar"}</a> <span className="fa-date" data-date="2026-09-19">{"19 sep"}</span></li>
+    <li><a href="/es/newsletter/notas/arca-cambios-facturacion-electronica-noviembre-plazo-2026-09-12">{"ARCA modifica la facturación electrónica: tenés hasta el 30 de noviembre para adaptar tus sistemas"}</a> <span className="fa-date" data-date="2026-09-12">{"12 sep"}</span></li>
+  </ul>
+  <div className="fa-related-links">
+    <a href="/es/newsletter/temas/facturacion">{"Todas las notas de Facturación electrónica"} →</a>
+    <a href="/es/newsletter/archivo/2026-12">{"Archivo de diciembre 2026"} →</a>
+  </div>
+  <div data-fa-newsletter="inline" className="fa-sub fa-sub-compact">
+    <p className="fa-sub-title">¿Te sirvió? Recibí el resumen de los lunes</p>
+  </div>
+</div>
+{/* newsletter:related:end */}
