@@ -3,6 +3,28 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "fal-arca-adhesion-id-fal-declaracion-en-linea-version-48-2026-12-02",
+   "title": "FAL: cómo adherir, validar el ID FAL y declarar el aporte desde diciembre de 2026",
+   "description": "ARCA publicó el instructivo del Fondo de Asistencia Laboral: alícuotas del 2,5% y 1%, plazo de un mes para inscribir el ID FAL, consulta desde el 14 de diciembre y versión 48 de Declaración en línea.",
+   "date": "2026-12-02",
+   "category": "laboral",
+   "category_label": "Laboral y previsional",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/fal-arca-adhesion-id-fal-declaracion-en-linea-version-48-2026-12-02"
+  },
+  {
+   "slug": "siradig-vencimiento-15-diciembre-deducciones-ganancias-2026-2026-12-02",
+   "title": "SIRADIG 2026: hasta el 15 de diciembre para cargar deducciones de Ganancias",
+   "description": "Cómo presentar el F.572 web en SIRADIG antes del 15 de diciembre para que el empleador compute alquileres, prepagas, servicio doméstico e intereses hipotecarios en la liquidación anual 2026, sin esperar a abril de 2027.",
+   "date": "2026-12-02",
+   "category": "ganancias",
+   "category_label": "Ganancias",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/siradig-vencimiento-15-diciembre-deducciones-ganancias-2026-2026-12-02"
+  },
+  {
    "slug": "factura-electronica-cambios-arca-diciembre-evitar-rechazos-2026-12-01",
    "title": "Factura electrónica: qué cambia en ARCA desde diciembre y cómo evitar rechazos",
    "description": "ARCA modifica la emisión de facturas electrónicas desde diciembre. Qué datos conviene revisar, qué errores pueden generar rechazos y un checklist para adaptar tus comprobantes a tiempo.",
@@ -859,28 +881,6 @@
    "impact": "ninguno",
    "impact_note": null,
    "url": "https://docs.facture.ar/es/newsletter/notas/dolares-del-colchon-regularizacion-inocencia-fiscal-ii-biene-2026-10-10"
-  },
-  {
-   "slug": "arca-prorroga-30-octubre-ddjj-ganancias-2025-personas-humana-2026-10-09",
-   "title": "Ganancias 2025: ARCA prorroga hasta el 30 de octubre la presentación de la DDJJ de personas humanas",
-   "description": "La RG 5911/2026 extiende el plazo para presentar las declaraciones juradas de Ganancias 2025 de personas humanas y sucesiones indivisas, en el régimen general y en el simplificado. El vencimiento del pago no cambia.",
-   "date": "2026-10-09",
-   "category": "ganancias",
-   "category_label": "Ganancias",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/arca-prorroga-30-octubre-ddjj-ganancias-2025-personas-humana-2026-10-09"
-  },
-  {
-   "slug": "fal-fondo-asistencia-laboral-unico-empleado-director-2026-10-09",
-   "title": "Fondo de Asistencia Laboral (FAL): qué pasa si el único empleado es un director",
-   "description": "ARCA respondió cómo tratar el FAL cuando el único trabajador registrado es un director en relación de dependencia que no determina contribuciones al SIPA. Qué alcanza la aclaración y qué duda operativa sigue abierta.",
-   "date": "2026-10-09",
-   "category": "laboral",
-   "category_label": "Laboral y previsional",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/fal-fondo-asistencia-laboral-unico-empleado-director-2026-10-09"
   }
  ]
 }
