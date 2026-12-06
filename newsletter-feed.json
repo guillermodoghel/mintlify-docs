@@ -3,6 +3,28 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "monotributo-baja-automatica-cuotas-impagas-reinscripcion-2026-12-06",
+   "title": "Monotributo: cuántas cuotas impagas llevan a la baja automática de ARCA y cómo reinscribirse",
+   "description": "Cuántos meses sin pagar el monotributo provocan la baja automática, cómo consultar la deuda en ARCA, qué pasa con la facturación electrónica y qué pasos seguir para volver al régimen.",
+   "date": "2026-12-06",
+   "category": "monotributo",
+   "category_label": "Monotributo",
+   "impact": "medio",
+   "impact_note": "Si ARCA te da de baja del Monotributo por falta de pago, no vas a poder emitir Facturas C válidas como monotributista hasta regularizar tu situación. Revisá periódicamente tu estado de cuenta para evitar quedar inhabilitado.",
+   "url": "https://docs.facture.ar/es/newsletter/notas/monotributo-baja-automatica-cuotas-impagas-reinscripcion-2026-12-06"
+  },
+  {
+   "slug": "monotributo-gastos-movimientos-bancarios-recategorizacion-2026-12-06",
+   "title": "Monotributo: los gastos y movimientos bancarios que pueden hacerte subir de categoría",
+   "description": "ARCA no controla la categoría del monotributo solo con la facturación. También cruza compras, gastos y movimientos bancarios. Qué se evalúa, qué riesgos hay y cómo revisar tu situación antes del cierre del año.",
+   "date": "2026-12-06",
+   "category": "monotributo",
+   "category_label": "Monotributo",
+   "impact": "medio",
+   "impact_note": "Antes de la recategorización de enero, revisá en Facturear el total facturado en los últimos 12 meses y comparalo con tus compras, gastos y acreditaciones bancarias del mismo período. Si los números no cierran, puede corresponder otra categoría aunque no hayas superado el tope de ventas.",
+   "url": "https://docs.facture.ar/es/newsletter/notas/monotributo-gastos-movimientos-bancarios-recategorizacion-2026-12-06"
+  },
+  {
    "slug": "monotributo-2027-aumento-cuotas-topes-categorias-2026-12-05",
    "title": "Monotributo 2027: cómo se actualizarán las cuotas y los topes de facturación desde febrero",
    "description": "ARCA publicará en enero las nuevas tablas del Monotributo para el primer semestre de 2027, que regirán desde febrero. Qué se sabe, cómo impacta en la recategorización de enero y cómo calcular tu margen de facturación.",
@@ -859,28 +881,6 @@
    "impact": "ninguno",
    "impact_note": null,
    "url": "https://docs.facture.ar/es/newsletter/notas/ganancias-nueva-declaracion-jurada-web-arca-vencimiento-novi-2026-10-17"
-  },
-  {
-   "slug": "agip-plan-pagos-deudas-abl-patentes-quita-intereses-12-cuota-2026-10-16",
-   "title": "AGIP lanza un plan de pagos para deudas de ABL y Patentes con condonación de intereses y hasta 12 cuotas",
-   "description": "Del 15 de octubre al 31 de diciembre de 2026, AGIP permite regularizar deudas de ABL y Patentes en CABA al contado sin intereses resarcitorios o en hasta 12 cuotas sin interés de financiación.",
-   "date": "2026-10-16",
-   "category": "vencimientos",
-   "category_label": "Vencimientos",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/agip-plan-pagos-deudas-abl-patentes-quita-intereses-12-cuota-2026-10-16"
-  },
-  {
-   "slug": "monotributo-a-responsable-inscripto-cuanto-mas-facturar-2026-10-15",
-   "title": "Del Monotributo al Responsable Inscripto: cuánto más hay que facturar para ganar lo mismo",
-   "description": "Qué pasa cuando superás el tope de la categoría K, cómo impactan el IVA y Ganancias en tus precios y márgenes, y cuánto más tenés que vender para mantener la misma ganancia neta.",
-   "date": "2026-10-15",
-   "category": "monotributo",
-   "category_label": "Monotributo",
-   "impact": "medio",
-   "impact_note": "Si pasás a Responsable Inscripto, dejás de emitir Factura C y pasás a emitir comprobantes A o B con el IVA discriminado. Antes de facturar con la nueva condición, actualizá tu condición fiscal y tus puntos de venta en Facturear.",
-   "url": "https://docs.facture.ar/es/newsletter/notas/monotributo-a-responsable-inscripto-cuanto-mas-facturar-2026-10-15"
   }
  ]
 }
