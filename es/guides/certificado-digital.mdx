@@ -1,0 +1,76 @@
+---
+title: 'Conectar tu CUIT con un certificado, sin dar la clave fiscal'
+description: 'Cómo conectar tu CUIT con ARCA en facture.ar creando vos el certificado digital, sin darnos la clave fiscal: pasos en ARCA, limitaciones y renovación.'
+---
+
+# Conectar tu CUIT con un certificado, sin dar la clave fiscal
+
+La forma más rápida de conectar tu CUIT es [con tu clave fiscal](/es/getting-started/index): nuestro agente entra a ARCA y deja todo listo en unos 5 minutos. Si preferís que tu clave no pase por facture.ar, podés conectarlo a mano: generamos un pedido de certificado para tu CUIT, vos creás el certificado en ARCA con tu clave, lo autorizás para factura electrónica y nos lo subís. Lleva unos 15 minutos.
+
+## Antes de empezar: qué cambia sin la clave
+
+Facturar funciona igual: facturas, notas de crédito, [lotes](/es/guides/facturacion-lotes), [PDFs en un ZIP](/es/guides/descarga-pdf-masiva), mails, integraciones y API. Lo que no podemos hacer por vos:
+
+- **Importar tus facturas anteriores y los comprobantes que recibís.** Los traemos entrando a ARCA con tu clave. Si más adelante querés importarlos, te la pedimos en ese momento.
+- **Crear puntos de venta.** Los creás vos en ARCA (ver el paso 5).
+- **Renovar el certificado.** Vence a los 2 años y lo renovás vos en ARCA con el mismo pedido (ver [Renovación](#renovación)). Te avisamos un mes, una semana y un día antes.
+- **Factura E (exportación).** Además de factura electrónica, tenés que autorizar el servicio de exportación para el mismo certificado.
+- **Los trámites que hacemos por vos en ARCA** (recategorización, consultas y pagos del monotributo, entre otros) te piden la clave cuando los uses.
+
+## Paso a paso
+
+<Steps>
+  <Step title="Elegí la conexión a mano">
+    En **CUITs**, tocá **Conectar mi primer CUIT** (o **Agregar CUIT**). En la pantalla **Conectá tu CUIT con ARCA**, abajo de todo, tocá **Configurá a mano con un certificado**. Escribí el CUIT con el que vas a facturar y tocá **Generar el pedido de certificado**.
+  </Step>
+  <Step title="Descargá el pedido de certificado">
+    Tocá **Descargar el pedido (.csr)** y anotá el **alias** que te mostramos. La clave privada que va con el pedido la generamos nosotros y queda cifrada de nuestro lado: no tenés que guardar nada.
+  </Step>
+  <Step title="Creá el certificado en ARCA">
+    1. Entrá a ARCA con tu CUIT y tu clave fiscal y abrí **Administración de Certificados Digitales**. Si no lo tenés en tu lista, agregalo desde **Administrador de Relaciones de Clave Fiscal** con **Adherir servicio**.
+    2. Tocá **Agregar alias**, escribí el alias, elegí el archivo .csr y confirmá con **Agregar alias**.
+    3. En la lista de alias tocá **Ver** en el que creaste y descargá el certificado (un archivo .crt).
+  </Step>
+  <Step title="Autorizá la factura electrónica">
+    1. En **Administrador de Relaciones de Clave Fiscal** tocá **Nueva Relación** y después **Buscar**.
+    2. Elegí **ARCA**, **WebServices** y **Facturación Electrónica**.
+    3. En Representante tocá **Buscar**, elegí el computador fiscal con tu alias y tocá **Confirmar**.
+  </Step>
+  <Step title="Revisá el punto de venta">
+    Necesitás un punto de venta para web services. En **Administración de puntos de venta y domicilios** fijate si tenés uno del sistema **Factura Electrónica - Monotributo - Web Services** (monotributo) o **RECE para aplicativo y web services** (responsable inscripto). Si no, crealo ahí. Los puntos de venta de Comprobantes en línea o del Facturador no sirven para facturar desde facture.ar. Más detalle en [Puntos de venta](/es/guides/puntos-de-venta).
+  </Step>
+  <Step title="Subí el certificado">
+    De vuelta en facture.ar, elegí el archivo .crt (o pegá su contenido) y tocá **Conectar con ARCA**. Probamos la conexión en el momento: si ARCA lo acepta, seguís con el punto de venta y quedás listo para facturar.
+  </Step>
+</Steps>
+
+Si salís a mitad de camino, al volver a tu CUIT te lleva a la pantalla de la clave: tocá **Configurá a mano con un certificado** y seguís donde estabas. El pedido de certificado y el alias son los mismos.
+
+<Note>
+  Si el CUIT es de una empresa, entra a ARCA la persona que la administra, con su propia clave fiscal, y elige la empresa al ingresar. Los pasos son los mismos.
+</Note>
+
+## Si algo falla
+
+- **ARCA todavía no autorizó este certificado para factura electrónica**: falta el paso 4 (Autorizá la factura electrónica), o se hizo con otro alias. A veces la autorización tarda unos minutos: volvé a subir el mismo certificado.
+- **Este certificado no corresponde al pedido que te dimos**: el certificado se creó con otro archivo .csr. Creá el alias de nuevo con el pedido que descargaste de facture.ar.
+- **El certificado que subiste está vencido**: descargá el último certificado del alias en ARCA.
+- **No aparece ningún punto de venta**: crealo como dice el paso 5 y tocá **Actualizar**.
+
+## Renovación
+
+Los certificados de ARCA vencen a los 2 años. Si conectaste tu CUIT a mano, te avisamos por mail y en la app **un mes, una semana y un día antes** de que venza, y una vez más si venció. Sin certificado vigente ARCA no autoriza facturas.
+
+Para renovarlo, en la ficha de tu CUIT abrí la pestaña **Certificado** y tocá **Prefiero renovarlo yo en ARCA, sin dar la clave**:
+
+1. Descargá el pedido (.csr). Es el mismo de la primera vez.
+2. En ARCA, en **Administración de Certificados Digitales**, tocá **Ver** en tu alias y después **Agregar certificado**, y subí el pedido.
+3. Descargá el certificado nuevo (.crt) y subilo en facture.ar.
+
+La autorización de factura electrónica sigue valiendo para el mismo alias: no hay que tocarla. Si preferís que lo renovemos nosotros, en la misma pestaña tocá **Renovar certificado** y te pedimos la clave fiscal para ese trámite.
+
+## Próximos pasos
+
+- [Emití tu primera factura](/es/guides/primera-factura)
+- [Configurá tus puntos de venta](/es/guides/puntos-de-venta)
+- [Facturación masiva en lotes](/es/guides/facturacion-lotes)

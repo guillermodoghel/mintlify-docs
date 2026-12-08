@@ -35,6 +35,7 @@
             "group": "Configuración",
             "pages": [
               "es/guides/primera-factura",
+              "es/guides/certificado-digital",
               "es/guides/puntos-de-venta",
               "es/guides/multiples-cuits",
               "es/guides/entorno-testing",
@@ -1067,10 +1068,6 @@
     },
     {
       "source": "/es/guides/delegacion",
-      "destination": "/es/getting-started/index"
-    },
-    {
-      "source": "/es/guides/certificado-digital",
       "destination": "/es/getting-started/index"
     },
     {
