@@ -1,0 +1,128 @@
+---
+title: "Factura electrónica en ARCA: qué cambia desde diciembre y qué datos revisar para evitar rechazos"
+description: "ARCA modifica la emisión de facturas electrónicas desde diciembre. Qué datos conviene tener completos y cuáles son los errores más frecuentes que derivan en comprobantes rechazados."
+date: "2026-12-09"
+category: "facturacion"
+impact: "alto"
+impact_note: "Antes de emitir, revisá que la ficha de cada cliente en Facturear tenga completos y actualizados el documento y la condición frente al IVA. Un dato faltante o inconsistente puede hacer que ARCA rechace el comprobante y no otorgue el CAE."
+sources: ["iProfesional"]
+tag: "Impacta"
+---
+
+{/* newsletter:impact:start */}
+<Warning title="Impacta en Facturear">
+{"Antes de emitir, revisá que la ficha de cada cliente en Facturear tenga completos y actualizados el documento y la condición frente al IVA. Un dato faltante o inconsistente puede hacer que ARCA rechace el comprobante y no otorgue el CAE."} [Ver todas las novedades que impactan](/es/newsletter/impacto-facturear).
+</Warning>
+{/* newsletter:impact:end */}
+
+Desde diciembre, ARCA aplica cambios en la emisión de facturas electrónicas que ponen el foco en la **calidad de los datos** de cada comprobante. Cuando un dato obligatorio falta o no coincide con lo que el organismo tiene registrado, el comprobante se rechaza.
+
+Para estudios contables y empresas que emiten un volumen alto de comprobantes, esto deja de ser un tema administrativo menor. Un rechazo implica una factura que no se puede entregar, un cobro que se demora y, en algunos casos, la necesidad de reemitir con otra fecha.
+
+## Qué cambia desde diciembre
+
+El eje del cambio es el control previo. Determinados datos pasan a ser **obligatorios** y ARCA los valida al momento de autorizar el comprobante. Si alguno no cumple, el sistema no otorga la autorización.
+
+En la práctica, los errores en la carga de datos ahora frenan la emisión, en lugar de pasar desapercibidos y detectarse más tarde en un cruce de información.
+
+<Info>
+La información publicada hasta el momento no detalla el número de resolución general que formaliza estos cambios. Antes de modificar procesos internos, recomendamos consultar el texto oficial en el Boletín Oficial y en el sitio de ARCA. Así podrán confirmar el alcance exacto para cada tipo de comprobante.
+</Info>
+
+## Los datos que conviene tener siempre completos
+
+Todo comprobante electrónico se arma con datos que ARCA puede contrastar contra sus propios registros. Estos son los puntos donde se concentran los problemas:
+
+| Dato | Por qué importa | Qué revisar |
+|---|---|---|
+| CUIT del emisor y punto de venta | Identifican quién emite y desde dónde | Que el punto de venta esté habilitado para factura electrónica por web service |
+| Tipo y número de documento del receptor | Identifican al cliente | CUIT sin errores de tipeo; DNI solo cuando corresponda |
+| Condición frente al IVA del receptor | Determina el tipo de comprobante válido | Que coincida con la situación registrada del cliente |
+| Tipo de comprobante (A, B, C, etc.) | Debe ser coherente con emisor y receptor | Que no se emita una A a quien corresponde una B, o viceversa |
+| Concepto (productos, servicios o ambos) | Define qué datos adicionales se exigen | En servicios, fechas del período facturado y de vencimiento del pago |
+| Importes | Neto, IVA y total deben cerrar | Alícuotas correctas y sumas sin diferencias de redondeo |
+| Fecha del comprobante | Debe respetar los márgenes permitidos | Que no quede fuera del rango admitido respecto de la fecha de emisión |
+
+## Errores más comunes que provocan rechazos
+
+Según la experiencia operativa de quienes facturan a diario, los rechazos se repiten casi siempre por los mismos motivos:
+
+- **Condición frente al IVA desactualizada.** El cliente cambió de régimen, por ejemplo al pasar del Monotributo a Responsable Inscripto, y la ficha nunca se actualizó.
+- **CUIT mal cargado.** Un dígito cambiado alcanza para que el receptor no exista o no coincida con la condición informada.
+- **Tipo de comprobante incoherente.** Ocurre al facturar a un consumidor final con un comprobante pensado para responsables inscriptos, o al revés.
+- **Servicios sin fechas de período.** Al facturar servicios, la omisión de las fechas exigidas es una causa frecuente de rechazo.
+- **Importes que no cierran.** Las diferencias entre neto, IVA y total, aunque sean de centavos, generan inconsistencias.
+- **Punto de venta incorrecto.** Se emite desde un punto de venta no habilitado para el método de emisión que se está usando.
+
+<Warning>
+Los cambios rigen desde diciembre. Si todavía no revisaron la base de clientes, conviene hacerlo antes de los cierres de fin de año. En esas fechas el volumen de facturación sube y un rechazo masivo puede complicar la cobranza.
+</Warning>
+
+## Cómo adaptarse: checklist para estudios y empresas
+
+<Steps>
+  <Step title="Depurá la base de clientes">
+    Revisá CUIT, tipo de documento y condición frente al IVA de cada cliente activo. Empezá por los que facturan con mayor frecuencia o por montos más altos.
+  </Step>
+  <Step title="Verificá los puntos de venta">
+    Confirmá en ARCA qué puntos de venta tienen habilitados y para qué método de emisión. No mezclen puntos de venta de distintos sistemas.
+  </Step>
+  <Step title="Revisá las plantillas de servicios">
+    Si facturan servicios en forma recurrente, chequeá que las fechas de período y de vencimiento se completen siempre.
+  </Step>
+  <Step title="Controlá los rechazos recientes">
+    Analizá los comprobantes rechazados de las últimas semanas. Suelen mostrar un patrón: el mismo cliente, el mismo tipo de comprobante o el mismo error de carga.
+  </Step>
+  <Step title="Definí un circuito ante rechazos">
+    Establezcan quién corrige los datos y quién reemite. También definan cómo se avisa al cliente, para no demorar la cobranza.
+  </Step>
+</Steps>
+
+## Por qué conviene anticiparse
+
+Un comprobante rechazado no genera obligaciones fiscales porque no llega a existir como factura válida. Sin embargo, sí genera costos: tiempo de corrección, demoras en el cobro y riesgo de que la operación termine registrada fuera de período. Para un estudio contable que administra la facturación de varios clientes, esos costos se multiplican.
+
+Tener los datos maestros en orden es la forma más eficiente de adaptarse. La mayoría de los rechazos no se deben a problemas técnicos, sino a información incompleta o desactualizada.
+
+## ¿Qué cambia en Facturear?
+
+**Hay impacto directo en la operatoria.** Facturear emite los comprobantes a través de los servicios de ARCA. Por eso, cualquier validación nueva que aplique el organismo se refleja en el momento de solicitar la autorización. Si un dato obligatorio falta o no coincide, ARCA rechaza el comprobante y no otorga el CAE.
+
+Lo que recomendamos hacer en Facturear:
+
+- **Revisá la ficha de tus clientes**, sobre todo el tipo y número de documento y la condición frente al IVA.
+- **Confirmá que los puntos de venta configurados** sean los habilitados en ARCA para factura electrónica por web service.
+- **En facturas de servicios**, verificá que las fechas del período facturado estén completas.
+- **Si un comprobante es rechazado**, leé el motivo informado por ARCA, corregí el dato puntual y volvé a emitir.
+
+A medida que ARCA publique el detalle normativo, actualizaremos este artículo con las precisiones que correspondan.
+
+{/* newsletter:cta:start */}
+<div className="not-prose fa-cta" data-fa-cta="general">
+  <p className="fa-cta-title">{"Facturá en ARCA sin entrar a ARCA"}</p>
+  <p className="fa-cta-text">{"Conectás tu CUIT en 5 minutos y facturás desde la web, por WhatsApp o con un Excel. Empezás con 14 días del plan Pro, sin tarjeta."}</p>
+  <div className="fa-cta-actions">
+    <a className="fa-cta-button" href="https://www.facture.ar/auth/signin?utm_source=docs&utm_medium=referral&utm_campaign=novedades-facturacion&utm_content=general">{"Crear cuenta gratis"} →</a>
+  </div>
+</div>
+{/* newsletter:cta:end */}
+
+{/* newsletter:related:start */}
+<div className="not-prose fa-related">
+  <p className="fa-related-head">{"Más sobre Facturación electrónica"}</p>
+  <ul>
+    <li><a href="/es/newsletter/notas/factura-electronica-cambios-arca-diciembre-evitar-rechazos-2026-12-01">{"Factura electrónica: qué cambia en ARCA desde diciembre y cómo evitar rechazos"}</a> <span className="fa-date" data-date="2026-12-01">{"1 dic"}</span></li>
+    <li><a href="/es/newsletter/notas/directores-deben-facturar-honorarios-monotributo-iva-2026-10-29">{"Directores de sociedades ya deben facturar sus honorarios: guía práctica para monotributistas e inscriptos en IVA"}</a> <span className="fa-date" data-date="2026-10-29">{"29 oct"}</span></li>
+    <li><a href="/es/newsletter/notas/factura-electronica-obligatoria-monotributo-social-promovido-2026-10-06">{"Monotributo Social y promovidos: la factura electrónica será obligatoria desde el 1° de noviembre de 2026"}</a> <span className="fa-date" data-date="2026-10-06">{"6 oct"}</span></li>
+    <li><a href="/es/newsletter/notas/exclusion-bancos-factura-credito-electronica-mipyme-2026-10-02">{"ARCA excluye a bancos no considerados grandes empresas del régimen de FCE MiPyME"}</a> <span className="fa-date" data-date="2026-10-02">{"2 oct"}</span></li>
+    <li><a href="/es/newsletter/notas/arca-fecha-limite-cambios-facturas-electronicas-2026-09-19">{"ARCA fijó fecha límite para adaptar las facturas electrónicas: qué cambios aplicar"}</a> <span className="fa-date" data-date="2026-09-19">{"19 sep"}</span></li>
+  </ul>
+  <div className="fa-related-links">
+    <a href="/es/newsletter/temas/facturacion">{"Todas las notas de Facturación electrónica"} →</a>
+    <a href="/es/newsletter/archivo/2026-12">{"Archivo de diciembre 2026"} →</a>
+  </div>
+  <div data-fa-newsletter="inline" className="fa-sub fa-sub-compact">
+    <p className="fa-sub-title">¿Te sirvió? Recibí el resumen de los lunes</p>
+  </div>
+</div>
+{/* newsletter:related:end */}

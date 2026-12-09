@@ -3,6 +3,28 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "factura-electronica-cambios-arca-diciembre-datos-obligatorio-2026-12-09",
+   "title": "Factura electrónica en ARCA: qué cambia desde diciembre y qué datos revisar para evitar rechazos",
+   "description": "ARCA modifica la emisión de facturas electrónicas desde diciembre. Qué datos conviene tener completos y cuáles son los errores más frecuentes que derivan en comprobantes rechazados.",
+   "date": "2026-12-09",
+   "category": "facturacion",
+   "category_label": "Facturación electrónica",
+   "impact": "alto",
+   "impact_note": "Antes de emitir, revisá que la ficha de cada cliente en Facturear tenga completos y actualizados el documento y la condición frente al IVA. Un dato faltante o inconsistente puede hacer que ARCA rechace el comprobante y no otorgue el CAE.",
+   "url": "https://docs.facture.ar/es/newsletter/notas/factura-electronica-cambios-arca-diciembre-datos-obligatorio-2026-12-09"
+  },
+  {
+   "slug": "recategorizacion-de-oficio-monotributo-como-defenderse-arca-2026-12-09",
+   "title": "Recategorización de oficio en el Monotributo: cómo detectarla y cómo defenderse ante ARCA",
+   "description": "Cómo llega la recategorización de oficio al Domicilio Fiscal Electrónico, qué parámetros revisa ARCA, cómo presentar la defensa y qué documentación conviene tener lista.",
+   "date": "2026-12-09",
+   "category": "monotributo",
+   "category_label": "Monotributo",
+   "impact": "medio",
+   "impact_note": "La facturación emitida es la principal prueba para defender la categoría ante una recategorización de oficio. Conviene tener exportados y conciliados los comprobantes de los últimos 12 meses y controlar periódicamente los ingresos acumulados frente a los topes de la categoría.",
+   "url": "https://docs.facture.ar/es/newsletter/notas/recategorizacion-de-oficio-monotributo-como-defenderse-arca-2026-12-09"
+  },
+  {
    "slug": "recategorizacion-monotributo-2027-quienes-deben-y-como-hacer-2026-12-08",
    "title": "Recategorización del Monotributo 2027: quiénes están obligados y cómo hacer el trámite en ARCA",
    "description": "Guía práctica para la próxima recategorización semestral del monotributo: quiénes tienen que recategorizarse, qué parámetros revisar, cómo hacer el trámite en ARCA y qué pasa si no lo presentás.",
@@ -859,28 +881,6 @@
    "impact": "ninguno",
    "impact_note": null,
    "url": "https://docs.facture.ar/es/newsletter/notas/rimi-pymes-amortizacion-acelerada-ganancias-devolucion-antic-2026-10-20"
-  },
-  {
-   "slug": "supermercados-piden-adhesion-provincias-retencion-ingresos-b-2026-10-20",
-   "title": "Supermercados piden que CABA, Santa Fe y La Pampa retengan Ingresos Brutos en billeteras virtuales",
-   "description": "ASU pidió al Ministerio de Economía que interceda ante tres jurisdicciones para que adhieran al régimen de retención de anticipos de IIBB sobre cobros en billeteras virtuales. Qué se pide, cómo funciona el mecanismo y qué deberían revisar los contribuyentes.",
-   "date": "2026-10-20",
-   "category": "iibb",
-   "category_label": "Ingresos Brutos y provincias",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/supermercados-piden-adhesion-provincias-retencion-ingresos-b-2026-10-20"
-  },
-  {
-   "slug": "arba-moratoria-plan-de-pagos-excepcional-deudas-impositivas-2026-10-18",
-   "title": "ARBA lanza un plan de pagos excepcional para deudas impositivas desde el 26 de octubre",
-   "description": "La Agencia de Recaudación bonaerense habilita una moratoria con descuentos que premian la adhesión temprana y financiación en cuotas. Qué se sabe, cómo compararla con los planes tradicionales y qué conviene preparar.",
-   "date": "2026-10-18",
-   "category": "iibb",
-   "category_label": "Ingresos Brutos y provincias",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/arba-moratoria-plan-de-pagos-excepcional-deudas-impositivas-2026-10-18"
   }
  ]
 }
