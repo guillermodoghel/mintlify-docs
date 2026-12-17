@@ -3,6 +3,28 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "arca-montos-transferencias-informadas-enero-2027-2026-12-17",
+   "title": "ARCA y las transferencias en enero 2027: qué informan bancos y billeteras y cómo evitar inconsistencias",
+   "description": "Cómo funciona el régimen por el que bancos, billeteras virtuales y plataformas digitales informan a ARCA transferencias, depósitos y saldos, y qué deben hacer monotributistas, responsables inscriptos y contadores para que lo facturado coincida con lo acreditado.",
+   "date": "2026-12-17",
+   "category": "arca",
+   "category_label": "ARCA y procedimientos",
+   "impact": "medio",
+   "impact_note": "No cambia la forma de emitir comprobantes, pero conviene facturar en Facturear cada cobro que ingresa a tus cuentas y conciliar periódicamente lo emitido con lo acreditado en bancos y billeteras, para que los cruces de ARCA no detecten diferencias.",
+   "url": "https://docs.facture.ar/es/newsletter/notas/arca-montos-transferencias-informadas-enero-2027-2026-12-17"
+  },
+  {
+   "slug": "ley-27829-pension-discapacidad-compatible-monotributo-2026-12-17",
+   "title": "Ley 27.829: la pensión por discapacidad ahora es compatible con el empleo formal y el Monotributo",
+   "description": "La Ley 27.829 permite cobrar la pensión no contributiva por discapacidad aun con empleo registrado o inscripción en el Monotributo o el régimen general. Qué cambia, qué revisar y cómo dar el alta en ARCA.",
+   "date": "2026-12-17",
+   "category": "monotributo",
+   "category_label": "Monotributo",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/ley-27829-pension-discapacidad-compatible-monotributo-2026-12-17"
+  },
+  {
    "slug": "aguinaldo-diciembre-monto-exento-ganancias-2026-12-16",
    "title": "Aguinaldo de diciembre 2026: cuándo no paga Ganancias y cómo calcular la retención",
    "description": "Cómo tributa el medio aguinaldo de diciembre en el Impuesto a las Ganancias, de qué depende que no tenga retención y qué controlar al liquidar sueldos este mes.",
@@ -859,28 +881,6 @@
    "impact": "ninguno",
    "impact_note": null,
    "url": "https://docs.facture.ar/es/newsletter/notas/ganancias-cuando-se-pueden-deducir-multas-fallo-2026-10-30"
-  },
-  {
-   "slug": "directores-deben-facturar-honorarios-monotributo-iva-2026-10-29",
-   "title": "Directores de sociedades ya deben facturar sus honorarios: guía práctica para monotributistas e inscriptos en IVA",
-   "description": "Rige la obligación de emitir factura electrónica por los honorarios de directores. Qué comprobante corresponde según la condición fiscal, cómo impacta en el Monotributo y el IVA, y qué deben controlar las empresas.",
-   "date": "2026-10-29",
-   "category": "facturacion",
-   "category_label": "Facturación electrónica",
-   "impact": "alto",
-   "impact_note": "Si integrás un directorio, tenés que emitir factura electrónica por tus honorarios: Factura C si sos monotributista o el comprobante que corresponda según tu condición si sos responsable inscripto. Esos montos suman a tus ingresos brutos para la recategorización del Monotributo o generan débito fiscal de IVA, según el caso.",
-   "url": "https://docs.facture.ar/es/newsletter/notas/directores-deben-facturar-honorarios-monotributo-iva-2026-10-29"
-  },
-  {
-   "slug": "ganancias-simplificada-adherir-ratificar-convalidar-arca-2026-10-28",
-   "title": "Ganancias Simplificada: cuándo adherir, ratificar o convalidar la declaración jurada",
-   "description": "Guía práctica sobre los tres procedimientos del régimen de Declaración Jurada Simplificada de Ganancias: qué implica cada uno, a quién le corresponde y por qué conviene no confundirlos.",
-   "date": "2026-10-28",
-   "category": "ganancias",
-   "category_label": "Ganancias",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/ganancias-simplificada-adherir-ratificar-convalidar-arca-2026-10-28"
   }
  ]
 }
