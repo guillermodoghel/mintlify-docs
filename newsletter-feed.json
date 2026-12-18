@@ -3,6 +3,28 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "monotributo-2027-proyeccion-cuotas-topes-facturacion-febrero-2026-12-18",
+   "title": "Monotributo 2027: cómo proyectar las cuotas y los topes de facturación que rigen desde febrero",
+   "description": "Con la inflación de noviembre ya publicada por el INDEC, se puede estimar la actualización semestral del Monotributo. Explicamos cómo se calcula el ajuste y cómo usar la proyección para preparar la recategorización y evitar exclusiones.",
+   "date": "2026-12-18",
+   "category": "monotributo",
+   "category_label": "Monotributo",
+   "impact": "medio",
+   "impact_note": "La forma de emitir comprobantes no cambia, pero conviene revisar la facturación de los últimos 12 meses en Facturear y compararla con los topes proyectados para decidir la categoría y planificar la facturación de los próximos meses.",
+   "url": "https://docs.facture.ar/es/newsletter/notas/monotributo-2027-proyeccion-cuotas-topes-facturacion-febrero-2026-12-18"
+  },
+  {
+   "slug": "renunciar-monotributo-diciembre-o-enero-beneficios-ley-27618-2026-12-18",
+   "title": "Renunciar al Monotributo: ¿en diciembre o en enero? Cómo aprovechar los beneficios de la Ley 27.618",
+   "description": "Análisis del momento conveniente para dejar el Monotributo y pasar al Régimen General, cómo combinar la deducción escalonada del IVA con la detracción en Ganancias y qué cambia en la facturación.",
+   "date": "2026-12-18",
+   "category": "monotributo",
+   "category_label": "Monotributo",
+   "impact": "medio",
+   "impact_note": "Si renunciás al Monotributo, desde que la renuncia tenga efecto dejás de emitir Factura C y pasás a emitir comprobantes A o B según el receptor. Antes de facturar en el nuevo régimen tenés que actualizar tu condición frente al IVA y tus puntos de venta en Facturear.",
+   "url": "https://docs.facture.ar/es/newsletter/notas/renunciar-monotributo-diciembre-o-enero-beneficios-ley-27618-2026-12-18"
+  },
+  {
    "slug": "arca-montos-transferencias-informadas-enero-2027-2026-12-17",
    "title": "ARCA y las transferencias en enero 2027: qué informan bancos y billeteras y cómo evitar inconsistencias",
    "description": "Cómo funciona el régimen por el que bancos, billeteras virtuales y plataformas digitales informan a ARCA transferencias, depósitos y saldos, y qué deben hacer monotributistas, responsables inscriptos y contadores para que lo facturado coincida con lo acreditado.",
@@ -859,28 +881,6 @@
    "impact": "ninguno",
    "impact_note": null,
    "url": "https://docs.facture.ar/es/newsletter/notas/arca-oficializa-prorroga-ddjj-ganancias-personas-humanas-16--2026-10-30"
-  },
-  {
-   "slug": "casas-particulares-arca-actualizo-aportes-contribuciones-art-2026-10-30",
-   "title": "Casas particulares: ARCA actualizó aportes, contribuciones y ART para noviembre y diciembre",
-   "description": "Qué cambió en los montos que pagan los empleadores de personal de casas particulares en noviembre y diciembre, cómo generar el VEP y qué controlar antes del vencimiento.",
-   "date": "2026-10-30",
-   "category": "laboral",
-   "category_label": "Laboral y previsional",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/casas-particulares-arca-actualizo-aportes-contribuciones-art-2026-10-30"
-  },
-  {
-   "slug": "ganancias-cuando-se-pueden-deducir-multas-fallo-2026-10-30",
-   "title": "Ganancias: cuándo se pueden deducir las multas según un nuevo fallo",
-   "description": "Un fallo distinguió entre multas fiscales, que no son deducibles, y multas vinculadas a la actividad que genera ingresos gravados, que podrían deducirse en el impuesto a las Ganancias. Qué implica para el balance impositivo.",
-   "date": "2026-10-30",
-   "category": "ganancias",
-   "category_label": "Ganancias",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/ganancias-cuando-se-pueden-deducir-multas-fallo-2026-10-30"
   }
  ]
 }
