@@ -47,8 +47,8 @@ curl -X POST https://www.facture.ar/api/webhooks \
 | `invoice.failed` | Una factura falló definitivamente: ARCA la rechazó o se agotaron los reintentos automáticos. Si la reintentás a mano y vuelve a fallar, llega otro |
 | `batch.completed` | Un lote terminó (`completed`, `completed_with_errors` o `error`). También una factura suelta, que es un lote de una |
 | `draft.review_required` | Un borrador espera tu revisión: quedó con observaciones, no se pudo leer el documento, o en modo automático no se pudo emitir |
-| `dfe.message.received` | Llegó una comunicación nueva al Domicilio Fiscal Electrónico de un CUIT (sincronización diaria con ARCA). Siempre `environment: "production"` |
-| `tax_account.updated` | Cambió el saldo del Sistema de Cuentas Tributarias de un CUIT (sincronización diaria con ARCA). Siempre `environment: "production"` |
+| `dfe.message.received` | Llegó una comunicación nueva al Domicilio Fiscal Electrónico de un CUIT (sincronización mensual con ARCA). Siempre `environment: "production"` |
+| `tax_account.updated` | Cambió el saldo del Sistema de Cuentas Tributarias de un CUIT (sincronización mensual con ARCA). Siempre `environment: "production"` |
 
 ## Payload
 

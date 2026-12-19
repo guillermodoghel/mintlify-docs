@@ -61,13 +61,15 @@ En la pestaña **Recibidos** traés las facturas que tus proveedores le emitiero
   </Step>
 </Steps>
 
-Al terminar ves cuántos hay en ARCA, cuántos son nuevos y cuántos ya estaban (los repetidos no se duplican), y la lista **Recibidos importados** con fecha, comprobante, número, emisor, IVA y total. Para traer otro período, tocá **Importar otro período**; si falló, **Reintentar**.
+Al terminar ves cuántos hay en ARCA, cuántos son nuevos y cuántos ya estaban (los repetidos no se duplican), y la lista **Recibidos importados** con fecha, comprobante, número, emisor, IVA y total. Para traer otro período, tocá **Importar otro período**; a mano podés sincronizar cada CUIT una vez por mes (la importación del alta y las que fallan no cuentan); si falló, **Reintentar**.
 
 Los recibidos aparecen en [Reportes](/es/guides/reportes-libro-iva#recibidos), pestaña **Recibidos**.
 
-### Sincronización diaria (planes Básica, Pro y Enterprise)
+### Sincronización mensual (planes Básica, Pro y Enterprise)
 
-Con los planes Básica, Pro y Enterprise, el interruptor **Sincronización diaria** sincroniza ARCA solo todos los días a la mañana: trae los recibidos (y además lee el domicilio fiscal electrónico y la cuenta tributaria). Ahí mismo ves si está activada y cuándo fue la **Última sincronización**. Para que pueda correr sola, Facturear necesita tu clave fiscal: si no la tiene, actualizá una vez a mano.
+Con los planes Básica, Pro y Enterprise, el interruptor **Sincronización mensual** sincroniza ARCA solo a principio de cada mes: trae los recibidos (y además lee el domicilio fiscal electrónico y la cuenta tributaria). Ahí mismo ves si está activada y cuándo fue la **Última sincronización**. Para que pueda correr sola, Facturear necesita tu clave fiscal: si no la tiene, actualizá una vez a mano.
+
+Entre una sincronización y otra, las notificaciones nuevas del domicilio fiscal electrónico se ven en ARCA. Si esperás una con plazo corto, revisala ahí.
 
 <Note>
 La importación de emitidos respeta el entorno de tu cuenta: con el [Modo Testing](/es/guides/entorno-testing) prendido, trae lo emitido en homologación.
