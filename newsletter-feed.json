@@ -3,6 +3,28 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "caba-2027-baja-ingresos-brutos-abl-patentes-presupuesto-2026-12-19",
+   "title": "CABA 2027: qué cambia en Ingresos Brutos, ABL y Patentes con el nuevo Presupuesto porteño",
+   "description": "Rebajas de alícuotas de Ingresos Brutos para empresas y sectores productivos, exenciones para vivienda única y alivio en ABL y Patentes desde enero de 2027. Qué tienen que revisar contadores y empresas con actividad en la Ciudad.",
+   "date": "2026-12-19",
+   "category": "iibb",
+   "category_label": "Ingresos Brutos y provincias",
+   "impact": "medio",
+   "impact_note": "Si actuás como agente de percepción de Ingresos Brutos CABA, verificá desde el primer comprobante de enero de 2027 que la alícuota de percepción que cargás en tus facturas sea la vigente. Revisá también la alícuota de tu propia actividad para liquidar bien el primer anticipo del año.",
+   "url": "https://docs.facture.ar/es/newsletter/notas/caba-2027-baja-ingresos-brutos-abl-patentes-presupuesto-2026-12-19"
+  },
+  {
+   "slug": "monotributo-diciembre-vencimiento-ultima-cuota-importes-2026-12-19",
+   "title": "Monotributo diciembre 2026: cómo cerrar el año sin deudas y sin perder beneficios",
+   "description": "ARCA confirmó la fecha límite para pagar la cuota de diciembre del Monotributo. Qué incluye el pago, cómo verificar el importe de tu categoría y qué beneficios se pierden si pagás tarde.",
+   "date": "2026-12-19",
+   "category": "monotributo",
+   "category_label": "Monotributo",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/monotributo-diciembre-vencimiento-ultima-cuota-importes-2026-12-19"
+  },
+  {
    "slug": "monotributo-2027-proyeccion-cuotas-topes-facturacion-febrero-2026-12-18",
    "title": "Monotributo 2027: cómo proyectar las cuotas y los topes de facturación que rigen desde febrero",
    "description": "Con la inflación de noviembre ya publicada por el INDEC, se puede estimar la actualización semestral del Monotributo. Explicamos cómo se calcula el ajuste y cómo usar la proyección para preparar la recategorización y evitar exclusiones.",
@@ -859,28 +881,6 @@
    "impact": "ninguno",
    "impact_note": null,
    "url": "https://docs.facture.ar/es/newsletter/notas/arca-intima-colegios-privados-aportes-ips-fal-2026-11-02"
-  },
-  {
-   "slug": "arca-prorroga-30-diciembre-planes-pago-mipymes-sector-salud--2026-10-31",
-   "title": "ARCA extendió hasta el 30 de diciembre la adhesión a los planes de pago para MiPyMEs y sector salud",
-   "description": "La RG 5920/2026 prorrogó el plazo para adherir a dos regímenes especiales de facilidades de pago. Quiénes pueden adherir, qué conviene evaluar antes de hacerlo y cómo se relaciona con otros vencimientos de fin de año.",
-   "date": "2026-10-31",
-   "category": "vencimientos",
-   "category_label": "Vencimientos",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/arca-prorroga-30-diciembre-planes-pago-mipymes-sector-salud--2026-10-31"
-  },
-  {
-   "slug": "arca-oficializa-prorroga-ddjj-ganancias-personas-humanas-16--2026-10-30",
-   "title": "Ganancias personas humanas: ARCA oficializó la sexta prórroga y el nuevo vencimiento es el 16 de noviembre",
-   "description": "ARCA volvió a postergar la declaración jurada de Ganancias para personas humanas y sucesiones indivisas. Por qué se extendió el plazo, qué sigue pendiente y cómo aprovechar estas semanas.",
-   "date": "2026-10-30",
-   "category": "ganancias",
-   "category_label": "Ganancias",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/arca-oficializa-prorroga-ddjj-ganancias-personas-humanas-16--2026-10-30"
   }
  ]
 }
