@@ -3,6 +3,28 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "fal-id-incorrecto-que-hacer-arca-2026-12-21",
+   "title": "FAL: qué hacer si el ID informado por la entidad no coincide con el de ARCA",
+   "description": "ARCA aclaró el procedimiento ante diferencias entre el ID FAL informado por la entidad habilitada y el que figura en el sistema. Cómo detectarlas, corregirlas y cuidar el cómputo de los aportes en Ganancias.",
+   "date": "2026-12-21",
+   "category": "ganancias",
+   "category_label": "Ganancias",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/fal-id-incorrecto-que-hacer-arca-2026-12-21"
+  },
+  {
+   "slug": "ingresos-brutos-carga-comercio-mayoristas-alicuotas-por-prov-2026-12-21",
+   "title": "Ingresos Brutos: la carga sobre el comercio mayorista creció 49,6% desde 2010",
+   "description": "La Cámara Argentina de Mayoristas advierte que el efecto en cascada de Ingresos Brutos encarece los alimentos. Qué implica para comercios y distribuidores, y en qué punto está la discusión entre Nación y las provincias.",
+   "date": "2026-12-21",
+   "category": "iibb",
+   "category_label": "Ingresos Brutos y provincias",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/ingresos-brutos-carga-comercio-mayoristas-alicuotas-por-prov-2026-12-21"
+  },
+  {
    "slug": "provincia-buenos-aires-emergencia-textil-baja-alicuotas-ingr-2026-12-20",
    "title": "Provincia de Buenos Aires: emergencia textil y baja de alícuotas de Ingresos Brutos para sectores clave",
    "description": "La Legislatura bonaerense sancionó dos leyes: una declara la emergencia textil y otra reduce alícuotas de IIBB para indumentaria, cuero, calzado, cerveza y papel. Qué revisar en la liquidación ante ARBA.",
@@ -859,28 +881,6 @@
    "impact": "ninguno",
    "impact_note": null,
    "url": "https://docs.facture.ar/es/newsletter/notas/arca-suspende-embargos-pymes-hasta-mayo-2027-planes-de-pago-2026-11-04"
-  },
-  {
-   "slug": "asociaciones-civiles-santa-fe-estado-recursos-gastos-rgc-591-2026-11-03",
-   "title": "Asociaciones civiles de Santa Fe: ARCA habilita un Estado de Recursos y Gastos simplificado (RGC 5919)",
-   "description": "La Resolución General Conjunta 5919 de ARCA y el Registro de Personas Jurídicas de Santa Fe aprueba un modelo simplificado de Estado de Recursos y Gastos y abre una ventana hasta el 30/06/2027 para regularizar ejercicios anteriores.",
-   "date": "2026-11-03",
-   "category": "arca",
-   "category_label": "ARCA y procedimientos",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/asociaciones-civiles-santa-fe-estado-recursos-gastos-rgc-591-2026-11-03"
-  },
-  {
-   "slug": "inocencia-fiscal-uif-reglamento-controles-antilavado-regimen-2026-11-03",
-   "title": "Inocencia Fiscal: la UIF reglamentó los controles antilavado y la adhesión al Régimen Simplificado de Ganancias pasa a ser un antecedente favorable",
-   "description": "La UIF reglamentó los controles antilavado vinculados a la Ley de Inocencia Fiscal. Qué implica para quienes evalúan adherir al Régimen Simplificado de Ganancias y depositar ahorros no declarados en bancos y billeteras virtuales.",
-   "date": "2026-11-03",
-   "category": "ganancias",
-   "category_label": "Ganancias",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/inocencia-fiscal-uif-reglamento-controles-antilavado-regimen-2026-11-03"
   }
  ]
 }
