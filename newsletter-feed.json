@@ -3,6 +3,17 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "arca-sicoss-version-48-fal-libro-de-sueldos-digital-2026-12-22",
+   "title": "SICOSS versión 48: ARCA habilita la liquidación del FAL en el Libro de Sueldos Digital",
+   "description": "ARCA incorporó el Fondo de Asistencia Laboral (FAL) al Libro de Sueldos Digital con la versión 48 de SICOSS. Desde el período diciembre de 2026 los empleadores ya pueden determinar la contribución. Qué revisar antes de pagar.",
+   "date": "2026-12-22",
+   "category": "laboral",
+   "category_label": "Laboral y previsional",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/arca-sicoss-version-48-fal-libro-de-sueldos-digital-2026-12-22"
+  },
+  {
    "slug": "fal-id-incorrecto-que-hacer-arca-2026-12-21",
    "title": "FAL: qué hacer si el ID informado por la entidad no coincide con el de ARCA",
    "description": "ARCA aclaró el procedimiento ante diferencias entre el ID FAL informado por la entidad habilitada y el que figura en el sistema. Cómo detectarlas, corregirlas y cuidar el cómputo de los aportes en Ganancias.",
@@ -870,17 +881,6 @@
    "impact": "medio",
    "impact_note": "La forma de emitir comprobantes no cambia, pero si sos agente de percepción de IVA, las percepciones que discriminás en tus facturas deberán informarse e ingresarse a través del SIRE. Conviene verificar que los datos de tus comprobantes coincidan con lo que vas a declarar.",
    "url": "https://docs.facture.ar/es/newsletter/notas/sire-obligatorio-retenciones-percepciones-iva-2026-11-04"
-  },
-  {
-   "slug": "arca-suspende-embargos-pymes-hasta-mayo-2027-planes-de-pago-2026-11-04",
-   "title": "ARCA suspende embargos a empresas y pymes hasta mayo de 2027: qué se anunció y qué falta definir",
-   "description": "Caputo anunció en la Conferencia Industrial de la UIA la suspensión de embargos de ARCA, la extensión de planes de pago de hasta 18 cuotas y la compensación de saldos a favor por exportaciones. Qué implica para empresas y estudios contables.",
-   "date": "2026-11-04",
-   "category": "arca",
-   "category_label": "ARCA y procedimientos",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/arca-suspende-embargos-pymes-hasta-mayo-2027-planes-de-pago-2026-11-04"
   }
  ]
 }
