@@ -3,6 +3,39 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "beneficiarios-finales-regimen-informacion-trimestral-arca-2026-12-25",
+   "title": "Beneficiarios finales: ARCA crea un régimen de información trimestral",
+   "description": "ARCA avanza con la segunda etapa del Registro Público de Beneficiarios Finales y fija un régimen de información trimestral. Te contamos quiénes están obligados, qué implica y cómo prepararse.",
+   "date": "2026-12-25",
+   "category": "arca",
+   "category_label": "ARCA y procedimientos",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/beneficiarios-finales-regimen-informacion-trimestral-arca-2026-12-25"
+  },
+  {
+   "slug": "bienes-personales-patrimonio-31-diciembre-que-revisar-2026-12-25",
+   "title": "Bienes Personales: qué revisar en tu patrimonio antes del 31 de diciembre",
+   "description": "El patrimonio al 31 de diciembre define la base imponible de Bienes Personales. Repasamos cómo tributan el efectivo, los depósitos, las inversiones y los bienes en el exterior, y qué movimientos de último momento puede cuestionar ARCA.",
+   "date": "2026-12-25",
+   "category": "bienes-personales",
+   "category_label": "Bienes Personales",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/bienes-personales-patrimonio-31-diciembre-que-revisar-2026-12-25"
+  },
+  {
+   "slug": "devolucion-percepciones-30-dolar-tarjeta-arca-2026-12-25",
+   "title": "Devolución del 30% del dólar tarjeta: quiénes pueden pedirla a ARCA y cómo computarla",
+   "description": "ARCA habilitará el reintegro en pesos de las percepciones del 30% sobre consumos con tarjeta en el exterior para quienes no estén alcanzados por Ganancias ni Bienes Personales. Desde el 1 de enero se cargan las percepciones de enero a noviembre de 2026.",
+   "date": "2026-12-25",
+   "category": "arca",
+   "category_label": "ARCA y procedimientos",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/devolucion-percepciones-30-dolar-tarjeta-arca-2026-12-25"
+  },
+  {
    "slug": "arca-fiscaliza-derechos-exportacion-servicios-2019-2021-como-2026-12-24",
    "title": "ARCA reclama derechos de exportación de servicios de 2019-2021: qué hacer en los 10 días para pagar o impugnar",
    "description": "ARCA intima a pymes y profesionales que exportaron servicios entre 2019 y 2021 por derechos de exportación retroactivos. Quiénes pueden recibir el reclamo, por qué se discute su validez y cómo responder en plazo.",
@@ -848,39 +881,6 @@
    "impact": "ninguno",
    "impact_note": null,
    "url": "https://docs.facture.ar/es/newsletter/notas/regimen-simplificado-ganancias-respuestas-arca-consejo-profe-2026-11-10"
-  },
-  {
-   "slug": "sircupa-caba-agip-retenciones-ingresos-brutos-billeteras-vir-2026-11-07",
-   "title": "SIRCUPA en la Ciudad: AGIP adhiere al régimen de retenciones de Ingresos Brutos sobre billeteras virtuales",
-   "description": "La Ciudad de Buenos Aires se suma a SIRCUPA, el sistema que retiene Ingresos Brutos sobre los fondos acreditados en billeteras virtuales y cuentas de pago. Qué es, a quiénes alcanza y cómo computar las retenciones.",
-   "date": "2026-11-07",
-   "category": "iibb",
-   "category_label": "Ingresos Brutos y provincias",
-   "impact": "medio",
-   "impact_note": "La emisión de comprobantes no cambia. Si cobrás con Mercado Pago u otra billetera, conciliá lo que acredita la billetera con lo que facturaste y computá las retenciones SIRCUPA como pago a cuenta en tu DDJJ de Ingresos Brutos.",
-   "url": "https://docs.facture.ar/es/newsletter/notas/sircupa-caba-agip-retenciones-ingresos-brutos-billeteras-vir-2026-11-07"
-  },
-  {
-   "slug": "agip-elimina-retenciones-sircreb-ingresos-brutos-83000-contr-2026-11-07",
-   "title": "SIRCREB: AGIP excluye a más de 83.000 contribuyentes porteños de las retenciones bancarias de Ingresos Brutos",
-   "description": "Desde el 1 de enero de 2027, quienes hayan facturado menos de $127 millones durante 2026 dejarán de sufrir retenciones de IIBB sobre sus acreditaciones bancarias en la Ciudad. La exclusión es automática. Además, CABA adherirá al SIRCUPA para billeteras virtuales.",
-   "date": "2026-11-07",
-   "category": "iibb",
-   "category_label": "Ingresos Brutos y provincias",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/agip-elimina-retenciones-sircreb-ingresos-brutos-83000-contr-2026-11-07"
-  },
-  {
-   "slug": "futuro-declaracion-jurada-laboral-empleadores-provincia-buen-2026-11-07",
-   "title": "F.U.T.U.R.O.: la nueva declaración jurada laboral mensual para empleadores bonaerenses desde enero de 2027",
-   "description": "El Ministerio de Trabajo de la provincia de Buenos Aires creó el F.U.T.U.R.O., una presentación mensual con información salarial, recibos, comprobantes de pago bancario y acuerdos de jornada. Qué implica y cómo prepararse.",
-   "date": "2026-11-07",
-   "category": "laboral",
-   "category_label": "Laboral y previsional",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/futuro-declaracion-jurada-laboral-empleadores-provincia-buen-2026-11-07"
   }
  ]
 }
