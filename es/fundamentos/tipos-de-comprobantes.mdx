@@ -17,10 +17,10 @@ Esta guía cubre todos los tipos de comprobantes electrónicos vigentes.
 
 | Soy emisor... | Mi cliente es... | Emito... |
 |---|---|---|
-| Responsable Inscripto | Responsable Inscripto | **Factura A** |
-| Responsable Inscripto | Consumidor Final / Monotributista / Exento | **Factura B** |
-| Monotributista | Cualquier destinatario | **Factura C** |
-| Exento en IVA | Cualquier destinatario | **Factura C** |
+| Responsable Inscripto | Responsable Inscripto / Monotributista | **Factura A** |
+| Responsable Inscripto | Consumidor Final / Exento | **Factura B** |
+| Monotributista | Cualquier cliente del país | **Factura C** |
+| Exento en IVA | Cualquier cliente del país | **Factura C** |
 | Cualquier categoría | Exportación al exterior | **Factura E** |
 
 <Tip>
@@ -33,21 +33,22 @@ Esta guía cubre todos los tipos de comprobantes electrónicos vigentes.
 
 ## Facturas del Tipo A
 
-La **Factura A** es el comprobante utilizado en transacciones **entre Responsables Inscriptos en IVA**.
+La **Factura A** es la que emite un **Responsable Inscripto** cuando su cliente es otro **Responsable Inscripto** o un **Monotributista**.
 
 ### Características
 - Discrimina el IVA (el monto de IVA aparece desglosado)
-- El receptor puede computar el IVA como crédito fiscal
+- El receptor que es Responsable Inscripto puede computar el IVA como crédito fiscal. Un Monotributista no: la factura sale con una leyenda que lo aclara, y Facturear la agrega sola en el PDF
 - Requiere CUIT del receptor obligatoriamente
 - Aplica a servicios y bienes gravados, exentos o a tasa diferencial
 
 ### Cuándo usarla
 - Vendés a una empresa que es Responsable Inscripto
+- Vendés a un Monotributista que te da su CUIT
 - Prestás servicios profesionales a una sociedad inscripta en IVA
 - Realizás una operación B2B con discriminación de impuesto
 
 <Warning>
-  Si emitís Factura A a alguien que **no es Responsable Inscripto**, estás cometiendo un error fiscal que puede traer problemas ante ARCA.
+  A un **Consumidor Final** o a un **Exento** no le corresponde Factura A: le corresponde la B. Fuente: [ARCA, clases de comprobantes](https://www.arca.gob.ar/facturacion/regimen-general/comprobantes.asp).
 </Warning>
 
 ---
@@ -56,7 +57,6 @@ La **Factura A** es el comprobante utilizado en transacciones **entre Responsabl
 
 La **Factura B** es emitida por **Responsables Inscriptos** cuando su cliente es:
 - Consumidor Final
-- Monotributista
 - Exento en IVA
 - Sujeto no categorizado
 
@@ -219,10 +219,10 @@ Devuelve la respuesta de ARCA tal cual (Facturear la guarda en caché por 30 dí
 
 <AccordionGroup>
   <Accordion title="Emití Factura A a un Monotributista — ¿qué hago?">
-    Debés emitir una **Nota de Crédito A** para anular el importe y luego emitir la **Factura B** correcta. No podés modificar una factura ya emitida.
+    Nada: es lo que corresponde. Un Responsable Inscripto le hace **Factura A** a un Monotributista. ARCA puede agregar la [observación 10217](https://www.facture.ar/errores-arca/10217-credito-fiscal-receptor-monotributista): no es un rechazo, la factura sale con CAE y es válida.
   </Accordion>
   <Accordion title="Mi cliente me pide Factura A pero soy Monotributista — ¿puedo?">
-    No. Los Monotributistas **solo pueden emitir Facturas C**, independientemente de la condición del receptor. Si tu cliente necesita crédito fiscal de IVA, deberías evaluar si te conviene inscribirte como Responsable Inscripto.
+    No. Los Monotributistas **solo pueden emitir Facturas C** (o E para exportaciones), independientemente de la condición del receptor. Si tu cliente necesita crédito fiscal de IVA, deberías evaluar si te conviene inscribirte como Responsable Inscripto.
   </Accordion>
   <Accordion title="¿Cuándo uso Nota de Crédito vs simplemente no emitir la factura?">
     Si la factura **ya fue emitida y tiene CAE**, no podés "borrarla". La única forma de anularla es con una Nota de Crédito. Si todavía no la emitiste, simplemente no la generés.

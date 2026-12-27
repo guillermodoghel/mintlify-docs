@@ -18,14 +18,14 @@ La decisión más importante es qué tipo de comprobante emitís:
 | Condición del receptor | Tipo de factura |
 |---|---|
 | **Responsable Inscripto en IVA** | **Factura A** (discrimina IVA) |
-| **Monotributista** | **Factura B** (IVA incluido) |
+| **Monotributista** | **Factura A** (discrimina IVA) |
 | **Consumidor Final** | **Factura B** (IVA incluido) |
 | **Exento en IVA** | **Factura B** (IVA incluido) |
 | **No categorizado / sin CUIT** | **Factura B** (IVA incluido) |
 | **Exterior** | **Factura E** (exportación) |
 
 <Info>
-  La regla es simple: **Factura A solo para quien puede computar crédito fiscal de IVA**, es decir, para otros Responsables Inscriptos.
+  La regla es simple: **Factura A** si tu cliente es Responsable Inscripto o Monotributista, **Factura B** si es Consumidor Final o Exento. Fuente: [ARCA, clases de comprobantes](https://www.arca.gob.ar/facturacion/regimen-general/comprobantes.asp).
 </Info>
 
 <CtaFacturear page="fundamentos-responsable-inscripto" tema="general" />
@@ -160,7 +160,7 @@ Con Facturear no tenés que crear el certificado ni el punto de venta a mano: al
 ### Vía API
 
 ```javascript
-// Factura A — entre responsables inscriptos
+// Factura A — a un responsable inscripto
 const facturaA = await fetch('https://www.facture.ar/api/invoices', {
   method: 'POST',
   headers: {
