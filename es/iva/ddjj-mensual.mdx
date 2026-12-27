@@ -1,6 +1,6 @@
 ---
 title: 'Cómo presentar la DDJJ mensual de IVA'
-description: 'Guía paso a paso para presentar la Declaración Jurada mensual de IVA ante ARCA: formulario F731, vencimientos, cómo calcular el saldo y cómo pagar.'
+description: 'Guía paso a paso para presentar la Declaración Jurada mensual de IVA ante ARCA con IVA Simple (F.2051): vencimientos, cómo calcular el saldo y cómo pagar.'
 ---
 
 import { CtaFacturear } from '/snippets/cta-facturear.jsx';
@@ -13,17 +13,7 @@ Los **Responsables Inscriptos en IVA** deben presentar mensualmente la **Declara
 
 ## Cuándo vence la DDJJ de IVA
 
-El vencimiento depende del **último dígito del CUIT**:
-
-| Último dígito CUIT | Vencimiento |
-|---|---|
-| 0 o 1 | Día 12 del mes siguiente |
-| 2 o 3 | Día 13 del mes siguiente |
-| 4 o 5 | Día 14 del mes siguiente |
-| 6 o 7 | Día 15 del mes siguiente |
-| 8 o 9 | Día 22 del mes siguiente |
-
-Si el vencimiento cae en fin de semana o feriado, se corre al día hábil siguiente.
+Vence todos los meses, por el mes anterior. El día depende del **último dígito del CUIT** y cambia según el calendario de cada año: buscá el tuyo en la [agenda de vencimientos de ARCA](https://seti.afip.gob.ar/av/seleccionVencimientos.do).
 
 <CtaFacturear page="iva-ddjj-mensual" tema="iva" />
 
@@ -43,39 +33,26 @@ Facturear te permite exportar el listado de facturas emitidas con todos los dato
 
 ---
 
-## Cómo presentar: opciones
+## Cómo presentar: IVA Simple
 
-### Opción 1: Via web (arca.gob.ar)
+Desde el período **noviembre de 2025**, la declaración se presenta solo con **IVA Simple** (formulario F.2051), tanto las originales como las rectificativas (RG 5705/2025). Los formularios anteriores (F.731, F.810 y F.2002) quedaron para los períodos de mayo de 2025 y anteriores.
 
 <Steps>
-  Ingresá a arca.gob.ar con tu Clave Fiscal
-
-  Buscá el servicio **"Declaración en línea IVA"**
-
-  Seleccioná el **período fiscal** (mes y año)
-
-  Completá los datos de ventas (débito fiscal) por alícuota
-
-  Completá los datos de compras (crédito fiscal) por alícuota
-
-  Ingresá retenciones y percepciones sufridas
-
-  El sistema calcula el saldo automáticamente
-
-  Presentá la DDJJ y guardá el acuse de recibo (F711)
+  <Step title="Entrá al Portal IVA">
+    En arca.gob.ar, con tu clave fiscal, abrí el servicio **Portal IVA** y elegí el período.
+  </Step>
+  <Step title="Registrá las operaciones">
+    ARCA te muestra los comprobantes emitidos y recibidos que ya tiene. Revisalos: podés agregar, corregir o sacar los que hagan falta. Si no tuviste operaciones, informá **Sin movimiento**.
+  </Step>
+  <Step title="Revisá el impuesto">
+    El sistema calcula el saldo y suma las retenciones, percepciones, pagos a cuenta y saldos a favor que ARCA ya conoce. Controlá que estén todos.
+  </Step>
+  <Step title="Presentá">
+    Confirmá, presentá la declaración y guardá el acuse de recibo.
+  </Step>
 </Steps>
 
-### Opción 2: Via aplicativo SIAP
-
-Para contribuyentes con volumen alto o que prefieren trabajar offline:
-1. Descargá e instalá el aplicativo SIAP y el módulo IVA desde arca.gob.ar
-2. Cargá los datos en el aplicativo
-3. Generá el archivo de presentación
-4. Presentalo por internet desde el mismo aplicativo
-
-### Opción 3: Con tu contador
-
-La opción más recomendada si no estás familiarizado con la DDJJ. Tu contador usa el aplicativo o la web y presenta la declaración con los datos que vos le suministrás.
+La explicación oficial está en [IVA Simple, en ARCA](https://www.arca.gob.ar/iva/iva-simple/sujetos-operaciones-alcanzadas.asp). Si no estás familiarizado con la declaración, lo más seguro es que la haga tu contador.
 
 ---
 
@@ -101,12 +78,13 @@ El vencimiento del **pago** coincide con el de la presentación (mismo día).
 
 ## Qué pasa si presentás fuera de término
 
-- **Presentación tardía**: multa fija de entre $200 y $400 según el tipo de contribuyente (estos valores se actualizan)
-- **Omisión de presentación**: multa mayor + intereses resarcitorios sobre el saldo adeudado
-- **Falta de pago**: intereses resarcitorios del 3% mensual (aproximado, se actualiza) sobre el saldo
+- **Presentar tarde o no presentar**: ARCA aplica una multa automática (artículo 38 de la Ley 11.683), aunque no haya saldo a pagar.
+- **Pagar tarde**: se suman intereses resarcitorios sobre el saldo, a la tasa vigente.
+
+Los montos y la tasa se actualizan: consultá los vigentes en ARCA.
 
 <Warning>
-  Las multas por incumplimiento de DDJJ se multiplicaron significativamente en los últimos años. No es conveniente omitir o demorar la presentación aunque no haya saldo a pagar.
+  Presentá la declaración aunque no hayas tenido operaciones o no tengas saldo a pagar.
 </Warning>
 
 ---
@@ -122,12 +100,9 @@ Si cometiste un error en una DDJJ ya presentada:
 
 ---
 
-## Registración electrónica de compras y ventas (obligación complementaria)
+## Registración electrónica de compras y ventas
 
-Además de la DDJJ, los RI deben registrar electrónicamente sus operaciones en el **Libro IVA Digital** de ARCA, que reemplazó al viejo CITI Compras y Ventas:
-
-- **Ventas**: registro de todos los comprobantes emitidos
-- **Compras**: registro de todos los comprobantes recibidos
+Con IVA Simple, el registro de compras y ventas se hace dentro de la misma declaración, en el módulo de registración de operaciones del **Portal IVA**. Es obligatorio aunque no hayas tenido movimientos.
 
 En Facturear, en **Reportes → Comprobantes emitidos**, bajás el **Libro IVA (CSV)** con los comprobantes emitidos del período (neto gravado, IVA, exento, no gravado, otros tributos y total) para cargar o controlar las ventas.
 
