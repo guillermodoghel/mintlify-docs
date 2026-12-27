@@ -3,6 +3,17 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "recategorizacion-monotributo-2027-fechas-2026-12-27",
+   "title": "Recategorización del Monotributo 2027: cuándo abre y hasta qué día hay tiempo",
+   "description": "La recategorización semestral del Monotributo se habilita en enero de 2027, cuando se publique la inflación de diciembre, y vence el 5 de febrero. Qué parámetros revisar y cómo usar tus comprobantes para definir la categoría.",
+   "date": "2026-12-27",
+   "category": "monotributo",
+   "category_label": "Monotributo",
+   "impact": "medio",
+   "impact_note": "La emisión de comprobantes no cambia, pero la facturación registrada en Facturear es la base para calcular la categoría. Revisá el total facturado de enero a diciembre de 2026, neto de notas de crédito, antes del 5 de febrero de 2027.",
+   "url": "https://docs.facture.ar/es/newsletter/notas/recategorizacion-monotributo-2027-fechas-2026-12-27"
+  },
+  {
    "slug": "beneficiarios-finales-regimen-informacion-trimestral-arca-2026-12-25",
    "title": "Beneficiarios finales: ARCA crea un régimen de información trimestral",
    "description": "ARCA avanza con la segunda etapa del Registro Público de Beneficiarios Finales y fija un régimen de información trimestral. Te contamos quiénes están obligados, qué implica y cómo prepararse.",
@@ -870,17 +881,6 @@
    "impact": "medio",
    "impact_note": "La emisión de comprobantes no cambia, pero lo que facturás con Facturear es la base con la que ARCA compara tus gastos, depósitos y compras. Revisá tu historial de comprobantes antes de recategorizarte para confirmar que tus ingresos declarados sean coherentes con tu movimiento económico real.",
    "url": "https://docs.facture.ar/es/newsletter/notas/exclusion-monotributo-causales-tres-anos-2026-11-10"
-  },
-  {
-   "slug": "regimen-simplificado-ganancias-respuestas-arca-consejo-profe-2026-11-10",
-   "title": "Régimen Simplificado de Ganancias: qué aclaró ARCA ante las consultas del Consejo Profesional porteño",
-   "description": "ARCA respondió las consultas técnicas del CPCECABA sobre el Régimen Simplificado de Ganancias. Repasamos qué temas abarcan los criterios y cómo usarlos para decidir la adhesión y presentar bien la declaración jurada simplificada.",
-   "date": "2026-11-10",
-   "category": "ganancias",
-   "category_label": "Ganancias",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/regimen-simplificado-ganancias-respuestas-arca-consejo-profe-2026-11-10"
   }
  ]
 }
