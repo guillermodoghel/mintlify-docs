@@ -46,12 +46,16 @@ La cantidad de CUITs que podés gestionar depende de tu **plan de suscripción**
 | Free | 1 | 10 |
 | Monotributo | 1 (monotributista, Factura C) | 50 |
 | Básica | 1 | 200 |
+| Negocio | 3 | 500 |
 | Pro | 25 | 5.000 |
 | Enterprise | A medida | A medida |
 
-Para tener más de un CUIT tenés dos caminos:
+Las facturas del mes se comparten entre todos los CUITs de la cuenta.
 
-- **CUITs extra**: con cualquier plan pago, en **Extras** sumás un paquete de 3 o de 10 CUITs, con una suscripción mensual aparte del plan. Ver [CUITs extra](/es/guides/cuenta-y-plan#cuits-extra).
+Para tener más de un CUIT tenés estos caminos:
+
+- **Plan Negocio**: incluye 3 CUITs, y podés sumar un paquete de 3 más.
+- **CUITs extra**: un paquete con una suscripción mensual aparte del plan, desde **Saldo y recargas**. Quién lo puede contratar y cuánto cuesta está en [CUITs extra](/es/guides/cuenta-y-plan#cuits-extra).
 - **Plan Pro**: incluye 25 CUITs. Durante los 14 días de prueba de Pro también podés conectar hasta 25.
 
 Si necesitás más, escribinos a [hola@facture.ar](mailto:hola@facture.ar) y armamos un plan Enterprise. Precios y detalle de cada plan en [Cuenta y plan](/es/guides/cuenta-y-plan#planes).
@@ -127,8 +131,18 @@ Si no administrás el CUIT y la clave la tiene tu cliente, mandale un link de un
   <Accordion title="¿Los CUITs de mis clientes están separados entre sí?">
     Sí. Cada CUIT tiene sus propios certificados, puntos de venta, configuración y facturas. Con el selector de CUIT activo ves solo los de un cliente en los listados y reportes.
   </Accordion>
+  <Accordion title="¿Puedo facturar con un CUIT distinto según el medio de pago?">
+    No de forma automática. Cada integración factura con un solo CUIT y un solo punto de venta, los que elegís en su pestaña **Configuración**, y no hay reglas por medio de pago.
+
+    Lo que sí podés hacer es usar la integración en modo **Manual**: elegís el CUIT en **Configuración**, facturás los pedidos que van con ese CUIT, cambiás el CUIT y facturás el resto. Las facturas ya emitidas no cambian.
+  </Accordion>
+  <Accordion title="¿Puedo facturar cada tienda con un CUIT distinto?">
+    Sí, si son de plataformas distintas: por ejemplo, Tiendanube con un CUIT y MercadoLibre con otro. Cada integración tiene su propio CUIT.
+
+    No podés conectar dos tiendas de la misma plataforma (por ejemplo, dos Tiendanube) en una sola cuenta. Para la segunda tienda necesitás otra cuenta de facture.ar, con otro email y su propio plan.
+  </Accordion>
   <Accordion title="¿Qué pasa si llego al límite de CUITs?">
-    No vas a poder agregar otro CUIT hasta que sumes un paquete de CUITs extra o pases a un plan que lo permita.
+    No vas a poder agregar otro CUIT hasta que pases a un plan que lo permita o sumes un paquete de CUITs extra, si tu plan lo admite.
   </Accordion>
 </AccordionGroup>
 
@@ -137,6 +151,7 @@ Si no administrás el CUIT y la clave la tiene tu cliente, mandale un link de un
 ## Recursos relacionados
 
 - [Conectá tu CUIT con ARCA](/es/getting-started/index)
+- [Sumar personas a tu cuenta](/es/guides/equipo)
 
 ---
 

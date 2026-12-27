@@ -19,10 +19,22 @@ Facturear (facture.ar) es un software SaaS argentino orientado a empresas, desar
 
 - [Qué es la factura electrónica en Argentina](https://docs.facture.ar/es/fundamentos/que-es-factura-electronica): Guía completa sobre el sistema de facturación electrónica argentina, CAE, ARCA y obligaciones.
 - [Conectá tu CUIT con ARCA](https://docs.facture.ar/es/getting-started/index): Alta del CUIT: ingresás la clave fiscal una vez y Facturear genera los certificados, autoriza la factura electrónica y crea el punto de venta en ARCA (unos 5 minutos).
+- [Conectar el CUIT sin dar la clave fiscal](https://docs.facture.ar/es/guides/certificado-digital): Crear vos el certificado digital en ARCA y cargarlo en facture.ar: pasos, qué no se puede hacer sin la clave y cómo renovarlo.
+- [Puntos de venta](https://docs.facture.ar/es/guides/puntos-de-venta): Crear un punto de venta en ARCA, qué tipo sirve para facturar desde facture.ar y cómo elegirlo.
+- [Varios CUITs en una cuenta](https://docs.facture.ar/es/guides/multiples-cuits): Agregar CUITs, límites por plan, CUIT activo, CUITs de clientes. Un CUIT distinto por medio de pago o por tienda: qué se puede y qué no.
+- [Equipo y permisos](https://docs.facture.ar/es/guides/equipo): Sumar personas a la cuenta (contador, empleado, desarrollador): no tiene costo, hasta 25; qué puede hacer cada rol y cómo invitar.
+- [Producción y Testing](https://docs.facture.ar/es/guides/entorno-testing): Dónde se pasa de Producción a Testing y cómo volver, qué cambia en cada entorno, API keys de prueba y si hay un importe máximo por factura.
 - [Primera factura electrónica](https://docs.facture.ar/es/guides/primera-factura): Paso a paso para emitir el primer comprobante con CAE.
+- [Formas de facturar en la web](https://docs.facture.ar/es/funcionalidades/index): Factura rápida, detallada, lotes y documentos con IA: cuál conviene.
+- [Factura rápida](https://docs.facture.ar/es/funcionalidades/facturador-rapido): Facturar con un importe y una descripción; mínimo, IVA y errores comunes.
+- [Factura detallada](https://docs.facture.ar/es/funcionalidades/factura-detallada): Receptor identificado, varios ítems, IVA por línea, tributos, moneda extranjera, notas de crédito y débito.
+- [Lotes desde la web](https://docs.facture.ar/es/funcionalidades/facturacion-por-lotes): Subir un CSV o cargar una tabla y emitir muchas facturas juntas.
+- [Anular una factura: notas de crédito y débito](https://docs.facture.ar/es/guides/nota-credito-debito): Cómo anular o corregir una factura emitida, cuándo va cada nota y cómo se asocia a la original.
 - [Factura al exterior (Factura E)](https://docs.facture.ar/es/guides/factura-exportacion): Habilitar la exportación (servicio wsfex y punto de venta de exportación en ARCA, lo hace Facturear en ~3 minutos) y emitir Factura E en dólares o euros desde Nueva factura → Factura al exterior, POST /api/invoices con invoiceType 19 y el bloque export (country, countryCuit, clientAddress…) o la herramienta MCP create_invoice; Nota de Crédito E con credit-note.
 - [Diseño de la factura](https://docs.facture.ar/es/guides/diseno-factura): Plantillas visuales, logo, datos del emisor y leyendas provinciales de Ingresos Brutos (CABA, Mendoza) por CUIT; qué exige ARCA en la factura impresa.
 - [Enviar una factura por email](https://docs.facture.ar/es/guides/enviar-factura-email): Enviarle el PDF al cliente desde noreply@facture.ar (dashboard, POST /api/invoices/{id}/email o la herramienta MCP send_invoice_email); solo envío, no recibe respuestas.
+- [Descargar PDFs](https://docs.facture.ar/es/guides/descarga-pdf-masiva): Bajar una factura o varias en un ZIP (hasta 50 por descarga) desde la web, o por API.
+- [Tributos y percepciones en la factura](https://docs.facture.ar/es/guides/tributos-adicionales): Percepciones de IIBB o IVA, impuestos internos y tasas, desde la web o por API.
 - [Facturación en lotes](https://docs.facture.ar/es/guides/facturacion-lotes): Cómo emitir múltiples comprobantes en una sola operación.
 - [Reintentar sin duplicar facturas (Idempotency-Key)](https://docs.facture.ar/es/guides/idempotencia): Header Idempotency-Key en POST /api/invoices, PATCH /api/invoices/batches/{id}, POST /api/invoices/{id}/credit-note y POST /api/documents (idempotency_key en la herramienta MCP create_invoice): reenviar con la misma clave después de un timeout, error de red o 5xx devuelve la respuesta original (Idempotent-Replayed: true) en vez de otra factura; clave nueva solo para una factura distinta o después de un rechazo definitivo; 409 si sigue en curso, 422 si la clave se reusa con otro cuerpo; se guarda 7 días.
 - [Tipos de comprobantes ARCA](https://docs.facture.ar/es/fundamentos/tipos-de-comprobantes): Facturas A, B, C, E, M, Notas de Crédito y Débito: cuándo usar cada una.
@@ -32,6 +44,8 @@ Facturear (facture.ar) es un software SaaS argentino orientado a empresas, desar
 - [Instrucciones de conexión para agentes](https://www.facture.ar/llms.txt): Si sos un agente de IA y te pidieron conectarte a Facturear, leé este archivo: endpoints OAuth, comandos por cliente (Claude Code, Codex, Cursor, Claude, ChatGPT), herramientas MCP y reglas.
 - [WooCommerce: el firewall de la tienda bloquea a Facturear](https://docs.facture.ar/es/guides/woocommerce-firewall): Qué permitir en Cloudflare o en el firewall del hosting (User-Agent facture.ar/1.0 en /wp-json/) y el mensaje para mandarle al hosting.
 - [Integraciones de e-commerce](https://docs.facture.ar/es/guides/integracion-ecommerce): Conectores nativos (Tiendanube, Shopify, WooCommerce, VTEX, Magento, MercadoLibre, Mercado Pago) que facturan cada venta, en automático o para revisar.
+- [Tiendanube](https://docs.facture.ar/es/guides/tiendanube): Instalar la app, modos automático, WhatsApp o manual, descuentos, ventas canceladas, ventas del local (Punto de Venta), un CUIT por medio de pago, dos tiendas.
+- [Monday](https://docs.facture.ar/es/guides/monday): Facturar los ítems de un tablero de Monday y escribir el número y el CAE en el mismo ítem.
 - [Ventas](https://docs.facture.ar/es/guides/desde-integraciones): La cola de ventas de las integraciones que esperan ser facturadas.
 - [MercadoLibre](https://docs.facture.ar/es/guides/mercadolibre): Facturar las ventas de MercadoLibre.
 - [Transferencias de Mercado Pago](https://docs.facture.ar/es/guides/mercado-pago-transferencias): Facturar las transferencias recibidas en Mercado Pago.
@@ -40,11 +54,96 @@ Facturear (facture.ar) es un software SaaS argentino orientado a empresas, desar
 - [Zapier y Google Drive](https://docs.facture.ar/es/guides/zapier-google-drive): Automatizar la facturación con Zapier y leer documentos desde Drive.
 - [Importar desde ARCA](https://docs.facture.ar/es/guides/importar-desde-arca): Traer a Facturear los comprobantes ya emitidos en ARCA.
 - [Reportes y Libro IVA](https://docs.facture.ar/es/guides/reportes-libro-iva): Totales por período y exportación del Libro IVA.
-- [Cuenta y plan](https://docs.facture.ar/es/guides/cuenta-y-plan): Planes (Free, Monotributo, Básica, Pro, Enterprise; prueba de 14 días de Pro), suscripción con Mercado Pago, facturas y CUITs extra y Modo Testing. Free factura a mano en la web; API, MCP, lotes, WhatsApp, IA e integraciones en producción necesitan un plan pago (en homologación están abiertos a todos).
+- [Cuenta y plan](https://docs.facture.ar/es/guides/cuenta-y-plan): Planes (Free, Monotributo, Básica, Negocio, Pro, Enterprise; prueba de 14 días de Pro), precios, suscripción con Mercado Pago, facturas y CUITs extra, recategorización, olvidar la clave fiscal y dar de baja la cuenta. Free factura a mano en la web; API, MCP, lotes, integraciones, WhatsApp e IA facturan en producción con un plan pago.
 - [API Keys](https://docs.facture.ar/es/guides/api-keys): Una key por entorno (test_sk_ homologación, prod_sk_ producción) en el header x-api-key; se muestra completa una sola vez al generarla (se guarda hasheada) y si se pierde se regenera.
+- [Buscar facturas por API](https://docs.facture.ar/es/guides/buscar-facturas): Filtros por CUIT, receptor, tipo, estado y número.
+- [Valores por defecto del CUIT](https://docs.facture.ar/es/guides/configurar-defaults-cuit): Tipo de comprobante, punto de venta, concepto e IVA predeterminados.
+- [Parámetros de ARCA por API](https://docs.facture.ar/es/guides/parametros-arca): Tipos de comprobante, alícuotas, monedas y tipos de documento.
+- [Condición frente al IVA del receptor](https://docs.facture.ar/es/guides/condicion-iva-receptor): Dato obligatorio desde el 1/12/2026: valores, cuál va con cada clase y qué error da.
+- [Integrar un ERP](https://docs.facture.ar/es/guides/integracion-erp): Conectar SAP, Odoo, Tango u otro sistema por API.
+- [CAEA](https://docs.facture.ar/es/guides/factura-caea): Qué es el código anticipado y por qué facture.ar usa CAE.
+- [Probar la API desde la documentación](https://docs.facture.ar/es/api-reference/playground): Hacer llamadas con la API Key de testing.
 - [Webhooks](https://docs.facture.ar/es/guides/webhook-integracion): Guía para recibir avisos de facturas autorizadas o rechazadas, lotes terminados, borradores para revisar y novedades de ARCA, firmados con HMAC-SHA256.
 - [Referencia de webhooks](https://docs.facture.ar/es/api-reference/webhooks): Eventos invoice.completed, invoice.failed, batch.completed, draft.review_required, dfe.message.received y tax_account.updated; formato de cada aviso, verificación de la firma y reintentos.
 - [API Reference](https://docs.facture.ar/es/api-reference/index): Documentación completa de la API REST de Facturear para integraciones. Errores en application/problem+json (RFC 9457) con code, message y resolution; especificación reducida para agentes en https://www.facture.ar/openapi.json.
+
+## Impuestos y trámites
+
+Guías generales, de facture.ar. La fuente oficial es ARCA (https://www.arca.gob.ar).
+
+- [Monotributo: categorías y cuotas](https://docs.facture.ar/es/monotributo/categorias-tabla): Tope de ingresos, cuota, SIPA y obra social de A a K, vigentes desde el 1/08/2026.
+- [Monotributo: límite de facturación](https://docs.facture.ar/es/monotributo/limite-facturacion): Cuánto se puede facturar por categoría, cómo se cuentan los 12 meses y qué pasa si te pasás.
+- [Monotributo: recategorización](https://docs.facture.ar/es/monotributo/recategorizacion): Cuándo se hace, cómo se calcula y qué pasa si no se hace.
+- [Monotributo: recategorización de oficio](https://docs.facture.ar/es/monotributo/recategorizacion-oficio): Cómo notifica ARCA y cómo impugnarla.
+- [Monotributo: inscripción](https://docs.facture.ar/es/monotributo/inscripcion-alta): Requisitos, categoría inicial y primeros pasos.
+- [Monotributo: inicio de actividades](https://docs.facture.ar/es/monotributo/inicio-actividades): Obligaciones desde el primer día.
+- [Monotributo: baja](https://docs.facture.ar/es/monotributo/baja-cierre): Cómo darse de baja en ARCA.
+- [Monotributo: pasar al régimen general](https://docs.facture.ar/es/monotributo/pase-regimen-general): Cuándo es obligatorio y cómo hacerlo.
+- [Monotributo: exportar servicios](https://docs.facture.ar/es/monotributo/exportacion-servicios): Factura E y cobro en dólares siendo monotributista.
+- [Monotributo: obra social](https://docs.facture.ar/es/monotributo/obra-social): Elegirla, cambiarla y sumar familiares.
+- [Monotributo unificado](https://docs.facture.ar/es/monotributo/monotributo-unificado): Monotributo e Ingresos Brutos en un solo pago.
+- [Monotributo Social](https://docs.facture.ar/es/monotributo/monotributo-social): Quiénes acceden y cuánto se paga.
+- [Monotributo y alquileres](https://docs.facture.ar/es/monotributo/locacion-inmuebles): Cuándo se puede incluir un alquiler.
+- [Monotributo o Responsable Inscripto](https://docs.facture.ar/es/herramientas/comparador-regimenes): Comparación de costos y obligaciones.
+- [Simular la categoría del Monotributo](https://docs.facture.ar/es/herramientas/simulador-monotributo): Por ingresos, superficie y energía.
+- [Qué es el IVA](https://docs.facture.ar/es/iva/que-es-iva): Cómo funciona y quién lo paga.
+- [IVA: alícuotas](https://docs.facture.ar/es/iva/alicuotas): 21%, 10,5%, 27% y tasa 0, por rubro.
+- [IVA: exenciones](https://docs.facture.ar/es/iva/exenciones): Qué está exento.
+- [IVA: crédito y débito fiscal](https://docs.facture.ar/es/iva/credito-debito-fiscal): Cómo sale el saldo, con ejemplo.
+- [IVA: declaración jurada mensual](https://docs.facture.ar/es/iva/ddjj-mensual): Cómo se presenta (IVA Simple) y cuándo vence.
+- [IVA: inscribirse como Responsable Inscripto](https://docs.facture.ar/es/iva/inscripcion-responsable-inscripto): Cuándo conviene y qué implica.
+- [IVA: percepciones](https://docs.facture.ar/es/iva/percepciones): Quién percibe y cómo se computan.
+- [IVA: importaciones](https://docs.facture.ar/es/iva/iva-importaciones): IVA aduanero y crédito fiscal.
+- [IVA: prorrata](https://docs.facture.ar/es/iva/prorata): Actividades gravadas y exentas a la vez.
+- [Calcular el IVA de una factura](https://docs.facture.ar/es/herramientas/calculadora-iva): Agregarlo o sacarlo de un precio.
+- [Ganancias: qué es](https://docs.facture.ar/es/ganancias/que-es-ganancias): Quién paga y categorías de renta.
+- [Ganancias: escalas](https://docs.facture.ar/es/ganancias/tablas-escalas): Tramos de personas y sociedades, 2025 y 2026.
+- [Ganancias: sociedades](https://docs.facture.ar/es/ganancias/personas-juridicas): 25%, 30% y 35%, anticipos y dividendos.
+- [Ganancias: declaración anual](https://docs.facture.ar/es/ganancias/ddjj-anual): Plazos, formularios y anticipos.
+- [Ganancias: deducciones](https://docs.facture.ar/es/ganancias/deducciones): Personales, familiares y gastos.
+- [Ganancias: empleados](https://docs.facture.ar/es/ganancias/cuarta-categoria): Retenciones en relación de dependencia.
+- [Ganancias: ajuste por inflación](https://docs.facture.ar/es/ganancias/ajuste-inflacion): Quién lo aplica.
+- [Ganancias: venta y reemplazo](https://docs.facture.ar/es/ganancias/venta-reemplazo): Diferir el impuesto al reemplazar un bien.
+- [Ingresos Brutos: qué es](https://docs.facture.ar/es/ingresos-brutos/que-es-iibb): Quién paga y en qué provincia.
+- [Ingresos Brutos: alícuotas](https://docs.facture.ar/es/ingresos-brutos/alicuotas-provincias): CABA, Buenos Aires, Córdoba y Santa Fe, 2026.
+- [Ingresos Brutos: inscripción](https://docs.facture.ar/es/ingresos-brutos/inscripcion): AGIP, ARBA y rentas provinciales.
+- [Ingresos Brutos: vencimientos](https://docs.facture.ar/es/ingresos-brutos/vencimientos): Por provincia y Convenio Multilateral.
+- [Ingresos Brutos: percepciones y retenciones](https://docs.facture.ar/es/ingresos-brutos/percepciones-retenciones-iibb): Cómo se computan.
+- [Convenio Multilateral](https://docs.facture.ar/es/ingresos-brutos/convenio-multilateral): Vender en más de una provincia.
+- [SIFERE Web](https://docs.facture.ar/es/ingresos-brutos/sifere-web): Presentar la DDJJ del Convenio Multilateral.
+- [Bienes Personales: qué es](https://docs.facture.ar/es/bienes-personales/que-es): Quién paga y alícuotas.
+- [Bienes Personales: cómo declarar](https://docs.facture.ar/es/bienes-personales/como-declarar): Paso a paso.
+- [Bienes Personales: mínimo no imponible](https://docs.facture.ar/es/bienes-personales/minimo-no-imponible): Desde qué monto se paga.
+- [Bienes Personales: valuación](https://docs.facture.ar/es/bienes-personales/valuacion-bienes): Inmuebles, autos, cuentas y cripto.
+- [Bienes Personales: bienes en el exterior](https://docs.facture.ar/es/bienes-personales/bienes-exterior): Cómo se declaran.
+- [Retenciones y percepciones](https://docs.facture.ar/es/retenciones/que-son): En qué se diferencian.
+- [Retenciones de Ganancias](https://docs.facture.ar/es/retenciones/retenciones-ganancias): Agentes y alícuotas.
+- [Mis Retenciones en ARCA](https://docs.facture.ar/es/retenciones/mis-retenciones-afip): Consultar y exportar.
+- [Constancia de retención](https://docs.facture.ar/es/retenciones/constancia-retencion): Quién la hace y qué datos lleva.
+- [Factura E: exportar servicios](https://docs.facture.ar/es/exportacion/factura-e): Quién la emite y tasa 0% de IVA.
+- [Exportar bienes](https://docs.facture.ar/es/exportacion/exportacion-bienes): Facturación e impuestos.
+- [Cobrar exportaciones en dólares](https://docs.facture.ar/es/exportacion/cobro-en-divisas): Cuentas, plazos y normas del BCRA.
+- [Beneficios para exportadores](https://docs.facture.ar/es/exportacion/beneficios-fiscales): Recupero de IVA y reintegros.
+- [Clave fiscal](https://docs.facture.ar/es/tramites/clave-fiscal): Niveles, cómo obtenerla y cómo recuperarla.
+- [Obtener el CUIT](https://docs.facture.ar/es/tramites/obtener-cuit): Personas, sociedades y extranjeros.
+- [Constancia de inscripción](https://docs.facture.ar/es/tramites/constancia-inscripcion): Cómo bajarla.
+- [Verificar si una factura es válida](https://docs.facture.ar/es/tramites/constatacion-comprobantes): Constatar el CAE en ARCA.
+- [Cambiar el domicilio fiscal](https://docs.facture.ar/es/tramites/domicilio-fiscal-cambio): Pasos en ARCA.
+- [Baja como contribuyente](https://docs.facture.ar/es/tramites/baja-contribuyente): Monotributo, IVA, IIBB y CUIT.
+- [Domicilio Fiscal Electrónico: qué es](https://docs.facture.ar/es/domicilio-fiscal/que-es): Para qué sirve y qué valor legal tiene.
+- [Domicilio Fiscal Electrónico: activarlo](https://docs.facture.ar/es/domicilio-fiscal/como-constituirlo): Paso a paso en ARCA.
+- [Domicilio Fiscal Electrónico: obligatoriedad](https://docs.facture.ar/es/domicilio-fiscal/obligatoriedad): Quiénes y desde cuándo.
+- [Cargas sociales](https://docs.facture.ar/es/laboral/cargas-sociales): Aportes y contribuciones, con ejemplo.
+- [Aguinaldo](https://docs.facture.ar/es/laboral/aguinaldo-sac): Cómo se calcula y cuándo se paga.
+- [Autónomos](https://docs.facture.ar/es/laboral/aportes-autonomos): Categorías y montos.
+- [Liquidación de sueldos](https://docs.facture.ar/es/laboral/liquidacion-sueldos): Bruto, descuentos y recibo.
+- [Recibos de sueldo digitales](https://docs.facture.ar/es/laboral/sueldos-digitales): Obligaciones y firma digital.
+- [Contratos de trabajo](https://docs.facture.ar/es/laboral/contrato-trabajo): Tipos y requisitos.
+- [Convenios colectivos](https://docs.facture.ar/es/laboral/convenios-colectivos): Cuál se aplica.
+- [Empleadas domésticas](https://docs.facture.ar/es/laboral/empleada-domestica): Registro, aportes y salarios.
+- [Jubilación y aportes](https://docs.facture.ar/es/laboral/jubilacion-aportes): Empleados, autónomos y monotributistas.
+- [ART](https://docs.facture.ar/es/laboral/seguro-art): Qué cubre y cuánto cuesta.
+- [Glosario impositivo de la A a la Z](https://docs.facture.ar/es/glosario/a): Una página por letra: cambiá la última letra del link.
 
 ## Datos clave del producto
 

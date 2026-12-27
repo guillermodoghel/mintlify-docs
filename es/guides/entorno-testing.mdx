@@ -23,7 +23,7 @@ ARCA ofrece un entorno de **homologación** (también llamado "testing") que rep
 
 No tenés que configurar nada aparte: al [conectar tu CUIT con ARCA](/es/getting-started/index) generamos dos certificados, uno de homologación y otro de producción.
 
-Para pasar a testing, entrá a tu cuenta (tu nombre, abajo en el menú) y en **Entorno** tocá **Pasar a Testing**. También llegás desde la etiqueta del entorno, arriba a la derecha (**Cambiar**). Es para toda la cuenta: en Testing, todo se factura en el entorno de pruebas de ARCA, sin valor fiscal, incluido lo que llega por tus integraciones y por WhatsApp. Arriba de la pantalla vas a ver el aviso **Modo testing activo**. Para volver, tocá **Volver a Producción**.
+Para pasar de Producción a Testing, entrá a tu cuenta (tu nombre, abajo en el menú), pestaña **Perfil**, y en **Entorno** tocá **Pasar a Testing**. El link directo es [facture.ar/app/account#entorno](https://www.facture.ar/app/account#entorno). También llegás desde la etiqueta del entorno, arriba a la derecha (**Cambiar**). Es para toda la cuenta: en Testing, todo se factura en el entorno de pruebas de ARCA, sin valor fiscal, incluido lo que llega por tus integraciones y por WhatsApp. Arriba de la pantalla vas a ver el aviso **Modo testing activo**. Para volver, tocá **Volver a Producción**.
 
 Las facturas de prueba no cuentan para el límite mensual de tu plan, y el entorno de testing está abierto en todos los planes: con el plan Free podés probar la API, las integraciones, WhatsApp, la IA y los lotes en homologación antes de pagar. Para usarlos en producción necesitás un plan pago. Ver [Cuenta y plan](/es/guides/cuenta-y-plan#planes).
 
@@ -104,6 +104,11 @@ Antes de pasar a producción, testeá al menos estos escenarios:
   </Accordion>
   <Accordion title="¿Puedo usar el mismo CUIT para testing y producción?">
     Sí, pero con diferentes certificados. El CUIT es el mismo; lo que cambia es si usás el certificado de homologación (testing) o el de producción.
+  </Accordion>
+  <Accordion title="¿Hay un importe máximo por factura?">
+    No ponemos un tope propio, ni en Testing ni en Producción. El único máximo es el del formato de ARCA: $9.999.999.999.999,99. Hasta el 14 de diciembre de 2026 no dejábamos emitir por más de $10.000.000: ese tope ya no existe.
+
+    Los $10.000.000 siguen siendo un límite para otra cosa: desde ese importe, ARCA pide identificar al consumidor final con su DNI, CUIL o CUIT. Ver [Condición frente al IVA del receptor](/es/guides/condicion-iva-receptor).
   </Accordion>
   <Accordion title="¿El entorno de testing tiene límites de uso?">
     ARCA puede tener límites de velocidad en el entorno de testing, pero son generosos para desarrollo normal. No usés el entorno de testing para cargas de producción.

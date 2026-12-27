@@ -1,10 +1,16 @@
 ---
 title: 'Cuenta, plan y facturas extra'
 sidebarTitle: 'Cuenta y plan'
-description: 'Los planes de Facturear, cómo suscribirte con Mercado Pago, cambiar o cancelar el plan, comprar facturas o CUITs extra y dónde ver tu consumo.'
+description: 'Los planes de facture.ar, cómo suscribirte con Mercado Pago, cambiar o cancelar el plan, comprar facturas o CUITs extra, ver tu consumo y cerrar la cuenta.'
 ---
 
-Tu cuenta está en **Cuenta y plan**: tocá tu nombre, abajo en el menú. Ahí ves tu plan, cuánto usaste en el mes, tus datos de facturación, el [Modo Testing](/es/guides/entorno-testing) y las claves fiscales que guardamos.
+Tu cuenta está en [facture.ar/app/account](https://www.facture.ar/app/account): tocá tu nombre, abajo en el menú. Tiene estas pestañas:
+
+- **Perfil**: tus datos y el [Entorno](/es/guides/entorno-testing) (Producción o Testing).
+- **Saldo y recargas**: tu plan, cuánto usaste en el mes, y las facturas y CUITs extra. También está en el menú.
+- **Pagos**: tus datos de facturación, cada cobro y su factura.
+- **Notificaciones**: qué avisos te mandamos.
+- **Seguridad**: las claves fiscales que guardamos y la baja de la cuenta.
 
 ## Planes
 
@@ -15,6 +21,7 @@ Probar es gratis, automatizar es pago. Todas las cuentas nuevas arrancan con **1
 | **Free** | Facturar a mano | 1 | Hasta 10 facturas o $1.000.000 por mes, lo que llegue primero | Facturación a mano en la web. API, integraciones, WhatsApp, IA y lotes, solo para probar en [Modo Testing](/es/guides/entorno-testing) | Por WhatsApp |
 | **Monotributo** | Monotributistas | 1 (monotributista, Factura C) | 50 | Integraciones, WhatsApp, IA, lotes y API en producción | Por WhatsApp |
 | **Básica** | Responsables inscriptos y negocios con más volumen | 1 | 200 | Factura A, B y C. Integraciones, WhatsApp, IA, lotes y API en producción | En horario hábil |
+| **Negocio** | Pymes y comercios con varias razones sociales o más ventas | 3 | 500, compartidas entre los CUITs | Factura A, B y C. Integraciones, WhatsApp, IA, lotes y API en todos los CUITs | En horario hábil |
 | **Pro** | Contadores y empresas con varios CUITs | 25 | 5.000 | Todo automatizado, en todos los CUITs | Personalizado por videollamada |
 | **Enterprise** | Estudios contables y grandes volúmenes | A medida | A medida | Propuesta a medida | Propuesta a medida |
 
@@ -24,13 +31,14 @@ El tope en pesos del plan Free es el de la categoría A del monotributo dividido
 
 - **Monotributo**: $9.990 por mes o $99.900 por año, fijos en pesos.
 - **Básica**: USD 9,99 por mes o USD 99 por año.
+- **Negocio**: $39.990 por mes o $399.900 por año, en pesos.
 - **Pro**: USD 59,99 por mes o USD 599,90 por año.
 
-Todo se cobra **en pesos por Mercado Pago**. Los precios en dólares se pasan a pesos al tipo de cambio de Facturear, y el monto exacto lo ves al elegir el plan y en [facture.ar/precios](https://www.facture.ar/precios?utm_source=docs&utm_medium=referral&utm_campaign=guides-cuenta-y-plan&utm_content=link). Pagando anual ahorrás un 17%. El precio en pesos de tu suscripción queda fijo por 6 meses si pagás mensual, o por 12 meses si pagás anual: en **Cuenta y plan** ves hasta qué fecha.
+Todo se cobra **en pesos por Mercado Pago**. Los precios en dólares se pasan a pesos al tipo de cambio de Facturear, y el monto exacto lo ves al elegir el plan y en [facture.ar/precios](https://www.facture.ar/precios?utm_source=docs&utm_medium=referral&utm_campaign=guides-cuenta-y-plan&utm_content=link). Pagando anual ahorrás un 17%. El precio en pesos de tu suscripción queda fijo por 6 meses si pagás mensual, o por 12 meses si pagás anual: en **Saldo y recargas** ves hasta qué fecha.
 
 El plan Monotributo es solo para CUITs en el monotributo: emite Factura C (y Factura E al exterior). Si sos responsable inscripto, te corresponde Básica.
 
-La sincronización mensual con ARCA (domicilio fiscal electrónico y cuenta tributaria) está en Básica, Pro y Enterprise.
+La sincronización mensual con ARCA (domicilio fiscal electrónico y cuenta tributaria) está en Básica, Negocio, Pro y Enterprise.
 
 <Note>
   Las cuentas creadas antes del 15 de octubre de 2026 no tuvieron la prueba de Pro: mantienen el Free anterior, con facturación automática incluida, hasta el 15 de noviembre de 2026. Desde esa fecha, Free es solo facturación a mano en la web.
@@ -44,7 +52,7 @@ Para Enterprise, escribinos a [hola@facture.ar](mailto:hola@facture.ar).
 
 ## Tu consumo
 
-En **Cuenta y plan** ves el plan actual, sus límites y una barra con las **Facturas** emitidas este mes (y los **CUITs**, en los planes con más de uno). Abajo del menú también tenés un resumen: tu plan y cuántas facturas en producción llevás este mes.
+En **Saldo y recargas** ves el plan actual, sus límites y una barra con las **Facturas** emitidas este mes (y los **CUITs**, en los planes con más de uno). Abajo del menú también tenés un resumen: tu plan y cuántas facturas en producción llevás este mes.
 
 Cuando te acercás al límite, te avisamos arriba de la pantalla. Si llegás, las nuevas facturas en producción se rechazan hasta que mejores tu plan, sumes facturas extra o empiece el mes que viene.
 
@@ -52,40 +60,64 @@ Cuando te acercás al límite, te avisamos arriba de la pantalla. Si llegás, la
 
 <Steps>
   <Step title="Elegí el plan">
-    En **Cuenta y plan**, en **Mejorá tu plan**, elegí **Mensual** o **Anual** y tocá **Elegir Monotributo**, **Elegir Básica** o **Elegir Pro** (si sos responsable inscripto, el plan Monotributo no aparece).
+    Entrá a [facture.ar/app/planes](https://www.facture.ar/app/planes), elegí **Mensual** o **Anual** y tocá **Elegir** en el plan que querés: Monotributo, Básica, Negocio o Pro. Por Enterprise, tocá **Contactanos**.
   </Step>
   <Step title="Pagá en Mercado Pago">
-    Te llevamos a Mercado Pago para autorizar la suscripción. El cobro es automático: en **Cuenta y plan** ves el monto y la fecha del próximo cobro.
+    Te llevamos a Mercado Pago para autorizar la suscripción. El cobro es automático: en **Saldo y recargas** ves el monto y la fecha del próximo cobro.
   </Step>
 </Steps>
 
 Si ya tenés una suscripción, usá **Cambiar de plan**: cuando autorices el plan nuevo en Mercado Pago, cancelamos el actual.
 
-Para darla de baja, tocá **Cancelar suscripción** y confirmá con **Sí, cancelar**. Seguís con el plan hasta el final del período que ya pagaste.
+Para darla de baja, en **Saldo y recargas** tocá **Cancelar suscripción** y confirmá con **Sí, cancelar**. Seguís con el plan hasta el final del período que ya pagaste.
 
 ## Tus facturas de Facturear
 
-Por cada cobro te hacemos una **Factura C** y te la mandamos por mail. En **Datos de facturación** cargás el CUIT al que querés que salga; en **Últimos cobros** ves cada pago y si la factura ya se envió.
+Por cada cobro te hacemos una **Factura C** y te la mandamos por mail. En la pestaña **Pagos**, en **Datos de facturación**, cargás el CUIT al que querés que salga; en **Últimos cobros** ves cada pago y si la factura ya se envió.
 
 ## Facturas extra
 
-¿Un pico de ventas? Podés sumar facturas a tu límite sin cambiar de plan. Entrá a **Extras** (en el menú, sección **Plan**), o desde **Facturas extra** en el aviso de límite o **Comprar facturas extra**:
+¿Un pico de ventas? Podés sumar facturas a tu límite sin cambiar de plan. Entrá a [Saldo y recargas](https://www.facture.ar/app/account/saldo), en el menú:
 
 - Se compran en paquetes de **100 facturas**, a $9.990 cada uno, cobrados por Mercado Pago. Podés llevar hasta 50 paquetes juntos.
 - Es un pago único y **valen solo para el mes en que las comprás**: el mes siguiente tu límite vuelve al de tu plan.
 
 ## CUITs extra
 
-Si necesitás más CUITs sin pasar a Pro, en **Extras** podés sumar un paquete de **3 CUITs** ($11.990 por mes) o de **10 CUITs** ($29.990 por mes). Es una suscripción mensual de Mercado Pago aparte del plan, que das de baja cuando quieras. Solo se suma a un plan pago: con Free o durante la prueba no está disponible.
+Si te faltan CUITs, en **Saldo y recargas** podés sumar un paquete. Es una suscripción mensual de Mercado Pago aparte del plan, que das de baja cuando quieras.
+
+| Plan | Qué podés sumar |
+|---|---|
+| **Pro** y **Enterprise** | Paquetes de 3 CUITs ($11.990 por mes) o de 10 CUITs ($29.990 por mes) |
+| **Negocio** | Un solo paquete de 3 CUITs ($11.990 por mes): llegás a 6. Si necesitás 7 o más, te corresponde Pro |
+| **Monotributo** y **Básica** | No tienen paquetes. Para más de un CUIT, pasá a Negocio o a Pro |
+| **Free** y prueba de Pro | No tienen paquetes |
+
+Si tu suscripción Monotributo o Básica es anterior al 19 de diciembre de 2026, conservás los paquetes que ya tenías y podés sumar otros.
 
 ## Recategorización del monotributo
 
-En **Configuración → Recategorización** podés pedir que una persona del equipo haga la recategorización de un CUIT en la próxima ventana semestral de ARCA. Se cobra aparte, con un pago único por Mercado Pago, y el precio lo ves antes de pagar.
+En **ARCA y trámites → Recategorización** podés pedir que una persona del equipo haga la recategorización de un CUIT en la próxima ventana semestral de ARCA. Está incluida en los planes Básica, Negocio, Pro y Enterprise. Con los demás planes, o durante la prueba, es un pago único por Mercado Pago y el precio lo ves antes de pagar.
 
 ## Modo Testing
 
-También está en **Cuenta y plan**, en **Entorno**: tocá **Pasar a Testing**, y para salir, **Volver a Producción**. Es para toda la cuenta: en Testing, todo se factura en el entorno de pruebas de ARCA, sin valor fiscal. Más detalles en [Entorno de testing](/es/guides/entorno-testing).
+Está en la pestaña **Perfil** de tu cuenta, en [Entorno](https://www.facture.ar/app/account#entorno): tocá **Pasar a Testing**, y para salir, **Volver a Producción**. Es para toda la cuenta: en Testing, todo se factura en el entorno de pruebas de ARCA, sin valor fiscal. Más detalles en [Entorno de testing](/es/guides/entorno-testing).
 
-## Privacidad
+## Claves fiscales guardadas
 
-Al final de **Cuenta y plan**, en **Privacidad**, ves los CUITs cuya clave fiscal guardamos cifrada para hacer en ARCA lo que nos pidas (por ejemplo, importar comprobantes). Con **Olvidar clave** la borramos; la próxima vez que haga falta te la vamos a pedir de nuevo. Cómo la protegemos: [Conectá tu CUIT con ARCA](/es/getting-started/index) y [facture.ar/seguridad](https://www.facture.ar/seguridad?utm_source=docs&utm_medium=referral&utm_campaign=guides-cuenta-y-plan&utm_content=link).
+En la pestaña **Seguridad** ves los CUITs cuya clave fiscal guardamos cifrada para hacer en ARCA lo que nos pidas (por ejemplo, importar comprobantes). Con **Olvidar clave** la borramos; la próxima vez que haga falta te la vamos a pedir de nuevo. Cómo la protegemos: [Conectá tu CUIT con ARCA](/es/getting-started/index) y [facture.ar/seguridad](https://www.facture.ar/seguridad?utm_source=docs&utm_medium=referral&utm_campaign=guides-cuenta-y-plan&utm_content=link).
+
+## Sumar personas
+
+Invitar a tu contador o a un empleado no tiene costo y no cambia tu plan. Se hace en **Configuración → Equipo**. Ver [Equipo y permisos](/es/guides/equipo).
+
+## Dar de baja la cuenta
+
+Está en la pestaña **Seguridad**, en **Zona de peligro**: tocá **Dar de baja la cuenta**. Lo puede hacer solo el titular y **no se puede deshacer**. Al cerrarla:
+
+- se cancela tu suscripción;
+- se desconectan las integraciones, los agentes de IA y las claves API;
+- borramos las claves fiscales y los certificados que guardamos;
+- las personas de tu equipo pierden el acceso.
+
+Antes, descargá los comprobantes que necesites. Las facturas ya emitidas siguen siendo válidas en ARCA. Si solo querés dejar de pagar, alcanza con **Cancelar suscripción**: la cuenta sigue en Free.
