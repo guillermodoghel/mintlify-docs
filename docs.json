@@ -28,7 +28,10 @@
           {
             "group": "Con IA",
             "pages": [
-              "es/guides/agentes-ia"
+              "es/guides/agentes-ia",
+              "es/guides/conectar-claude",
+              "es/guides/conectar-chatgpt",
+              "es/guides/agentes-ia-problemas"
             ]
           },
           {

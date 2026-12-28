@@ -1,0 +1,87 @@
+---
+title: 'Conectar facture.ar con ChatGPT'
+sidebarTitle: 'ChatGPT'
+description: 'Cómo sumar facture.ar a ChatGPT, qué le podés pedir, qué te pide confirmar, qué datos ve y cómo desconectarlo.'
+---
+
+Conectado a facture.ar, ChatGPT emite facturas: se la pedís en el chat, te muestra los datos, la emite en ARCA con CAE y te pasa el PDF.
+
+<Info>
+  **URL del servidor MCP:** `https://www.facture.ar/api/mcp`
+</Info>
+
+## Qué necesitás
+
+- **Un plan de ChatGPT que admita conectores propios.** Free y Go no los admiten. OpenAI documenta la opción para Business, Enterprise y Edu; en los demás planes pagos, entrá a [chatgpt.com/plugins](https://chatgpt.com/plugins), tocá **+** y fijate si aparece **Add custom MCP server**. En los espacios de trabajo lo habilita un admin.
+- **Una computadora para conectarlo.** El conector propio se agrega y se usa en la web, no en la app del celular.
+- **Una cuenta de facture.ar.** Si no tenés, se crea en el mismo paso en que conectás, con 14 días de prueba del plan Pro.
+- **Tu CUIT configurado en ARCA.** Si todavía no lo está, se lo pedís a ChatGPT después de conectar: te da un link para cargar la clave fiscal en facture.ar, fuera del chat.
+
+## Conectarlo
+
+<Steps>
+  <Step title="Agregá el servidor">
+    En [chatgpt.com/plugins](https://chatgpt.com/plugins) tocá **+** y elegí **Add custom MCP server** (agregar un servidor MCP propio).
+  </Step>
+  <Step title="Completá los datos">
+    Nombre: `Facturear`. Descripción: `Facturas electrónicas de ARCA`. En **Conexión** (Connection), la URL `https://www.facture.ar/api/mcp`, con `www`. Autenticación: **OAuth**. No pide Client ID ni Secret.
+  </Step>
+  <Step title="Creá el plugin">
+    Aceptá el aviso de riesgo y tocá **Create as a plugin**.
+  </Step>
+  <Step title="Iniciá sesión y permití el acceso">
+    Se abre facture.ar: entrás con Google o con un link a tu email, ves qué va a poder hacer ChatGPT y tocás **Permitir**.
+  </Step>
+  <Step title="Usalo en un chat">
+    Instalá el plugin que se creó. En un chat nuevo escribí `@`, elegí Facturear y pedile la factura.
+  </Step>
+</Steps>
+
+## Probalo
+
+Empezá en homologación, el entorno de pruebas de ARCA: nada de lo que emitas ahí tiene valor fiscal.
+
+- "¿Qué CUITs tengo en Facturear y cuántas facturas emití este mes?"
+- "Emití una factura C de prueba, en homologación, de $10.000 a consumidor final por Servicio de consultoría"
+- "Mostrame las últimas 5 facturas que emití"
+- "Pasame el PDF de la última factura"
+- "Armá una factura de prueba con este pedido, sin emitirla: 3 sillas a $25.000 cada una, a consumidor final"
+
+## Facturas con DNI
+
+Desde ChatGPT el receptor se identifica con su **CUIT** o va como **consumidor final**. ChatGPT no recibe ni muestra un DNI, porque las reglas de OpenAI no permiten pedir documentos de identidad en el chat.
+
+Si la factura tiene que llevar el DNI de tu cliente, hacela en la [web de facture.ar](https://www.facture.ar/app/facturacion/nueva) o por [WhatsApp](/es/guides/whatsapp). Desde qué monto ARCA exige identificar al comprador está en [Tipos de comprobantes](/es/fundamentos/tipos-de-comprobantes).
+
+## Qué te pide confirmar
+
+ChatGPT te pide confirmar las acciones que cambian algo: emitir, mandar un email, dar de alta un CUIT.
+
+Cuando le pedís una factura real directo en el chat hay un paso más, del lado de facture.ar: antes de emitir devolvemos un resumen con emisor, receptor, tipo e importe, y la factura sale solo cuando lo confirmás. Si cambia algún dato, hay que confirmar de nuevo.
+
+Si la factura sale de un **borrador**, ese segundo resumen no aparece: revisá el borrador antes de pedirle que lo emita.
+
+## Qué datos ve ChatGPT
+
+- **Ve lo que le pedís:** tu nombre y email, tus CUITs y su estado, tu plan y el uso del mes, tus facturas, borradores y plantillas.
+- **No ve** tu clave fiscal, tus certificados, el DNI de tus clientes ni los datos de otras cuentas.
+
+El detalle, dato por dato, está en la [política de privacidad](https://www.facture.ar/privacy-policy#agentes).
+
+## Desconectarlo
+
+En facture.ar, en **Configuración → Agentes IA**, tocá **Desconectar**: ChatGPT pierde el acceso en su próxima llamada. También podés quitar el plugin desde ChatGPT.
+
+## Si algo no anda
+
+Los casos más comunes están en [Problemas con Claude y ChatGPT](/es/guides/agentes-ia-problemas). Si no lo resolvés, escribinos desde [facture.ar/soporte](https://www.facture.ar/soporte) o a [hola@facture.ar](mailto:hola@facture.ar).
+
+## Recursos relacionados
+
+- [Todas las herramientas del conector](/es/guides/agentes-ia#qué-puede-hacer-el-agente)
+- [Conectar facture.ar con Claude](/es/guides/conectar-claude)
+- [Producción y Testing](/es/guides/entorno-testing)
+
+<Card title="Creá tu cuenta en facture.ar" icon="arrow-right" href="https://www.facture.ar/?utm_source=docs&utm_medium=referral&utm_campaign=guides-conectar-chatgpt&utm_content=card">
+  14 días de prueba del plan Pro, sin tarjeta.
+</Card>

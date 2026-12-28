@@ -1,0 +1,92 @@
+---
+title: 'Problemas al facturar desde Claude o ChatGPT'
+sidebarTitle: 'Problemas y soluciones'
+description: 'Qué hacer si el conector de facture.ar no conecta, no aparece, no encuentra tus facturas o no emite desde Claude, ChatGPT u otro agente de IA.'
+---
+
+Buscá lo que te pasa. Si no está o no se resuelve, al final te contamos [qué mandarnos](#pedir-ayuda).
+
+## No puedo conectarlo
+
+<AccordionGroup>
+  <Accordion title="El asistente dice que no puede conectarse o que falló la autorización">
+    1. Revisá que la URL sea exactamente `https://www.facture.ar/api/mcp`. Sin `www` redirige a otra dirección y la autorización se pierde en el camino.
+    2. Dejá vacíos **Client ID** y **Client Secret**. La autenticación es **OAuth**.
+    3. Borrá el conector y agregalo de nuevo.
+  </Accordion>
+  <Accordion title="En ChatGPT no veo Add custom MCP server">
+    Depende de tu plan: Free y Go no admiten conectores propios. En Business, Enterprise y Edu lo habilita un admin del espacio de trabajo. Además se agrega solo desde la web, no desde la app del celular. Ver [Conectar con ChatGPT](/es/guides/conectar-chatgpt#qué-necesitás).
+  </Accordion>
+  <Accordion title="En Claude no me deja agregar otro conector">
+    El plan gratuito admite un solo conector personalizado: quitá el que tenés o pasá a un plan pago de Claude. En Team y Enterprise lo agrega un Owner. Ver [Conectar con Claude](/es/guides/conectar-claude#conectarlo).
+  </Accordion>
+  <Accordion title="Inicié sesión pero no volvió al asistente">
+    Abrí el link que te llega por email en el mismo navegador donde empezaste. Si lo abriste en otro, volvé al asistente y tocá **Conectar** otra vez: como ya tenés la sesión iniciada, solo falta **Permitir**.
+  </Accordion>
+  <Accordion title="Entré con otra cuenta">
+    La pantalla de permiso muestra con qué email te estás conectando. Si no es el tuyo, tocá **¿No sos vos?** y entrá con el correcto. Si ya lo permitiste, desconectalo desde **Configuración → Agentes IA** y empezá de nuevo.
+  </Accordion>
+  <Accordion title="Soy parte de un equipo y no puedo conectarlo">
+    Conectar agentes requiere ser titular, administrador o desarrollador de la cuenta. Pedile a quien administra la cuenta que te cambie el rol. Ver [Equipo y permisos](/es/guides/equipo).
+  </Accordion>
+  <Accordion title="Andaba y dejó de andar">
+    El acceso vence si pasan 60 días sin usarlo, si lo desconectaste desde facture.ar o si quien lo aprobó salió del equipo. Tocá **Conectar** (o **Reconectar**) en tu asistente y permití el acceso de nuevo.
+  </Accordion>
+</AccordionGroup>
+
+## Conectó, pero no hace lo que le pido
+
+<AccordionGroup>
+  <Accordion title="Contesta sin usar facture.ar">
+    Activá el conector en ese chat. En Claude, **+ → Conectores**. En ChatGPT, escribí `@` y elegí Facturear. También ayuda nombrarlo: "usá Facturear para...".
+  </Accordion>
+  <Accordion title="No encuentra mis facturas">
+    Las facturas de prueba (homologación) y las reales (producción) se buscan por separado. Aclaralo: "buscá mis facturas de homologación" o "buscá mis facturas de producción". Si tenés más de una cuenta, preguntale "¿con qué cuenta de Facturear estás conectado?".
+  </Accordion>
+  <Accordion title="Dice que mi CUIT no está listo">
+    Pedile "configurá mi CUIT en ARCA". Te da un link de un solo uso para cargar la clave fiscal en facture.ar, que vence a los 30 minutos. Si venció, pedile otro. La configuración tarda unos minutos y le podés preguntar en qué paso está.
+  </Accordion>
+  <Accordion title="ChatGPT no acepta un DNI">
+    Es a propósito: desde ChatGPT el receptor va con CUIT o como consumidor final. Si la factura tiene que llevar un DNI, hacela en la web o por WhatsApp. Ver [Facturas con DNI](/es/guides/conectar-chatgpt#facturas-con-dni).
+  </Accordion>
+  <Accordion title="No aparecen herramientas nuevas">
+    El asistente guarda la lista de herramientas. En ChatGPT, abrí el plugin en [chatgpt.com/plugins](https://chatgpt.com/plugins) y tocá **Refresh**. En los demás, desconectá y volvé a conectar.
+  </Accordion>
+</AccordionGroup>
+
+## No emite la factura
+
+<AccordionGroup>
+  <Accordion title="Me muestra un resumen pero no la emite">
+    Es el paso de confirmación de las facturas reales que pedís directo en el chat. Revisá emisor, receptor, tipo e importe y contestale que sí. La confirmación dura 15 minutos y vale para esos datos: si cambiás algo, te muestra el resumen otra vez.
+  </Accordion>
+  <Accordion title="Dice que la cuenta no lo permite o que llegó al límite">
+    Con el plan Free el agente emite solo en homologación. Para emitir facturas reales desde el chat hace falta un plan pago, y cada plan tiene un cupo de facturas por mes. Tu uso está en [Cuenta y plan](/es/guides/cuenta-y-plan).
+  </Accordion>
+  <Accordion title="ARCA la rechazó">
+    El asistente te muestra el motivo que devolvió ARCA. Si trae un código, buscalo en [errores de ARCA](https://www.facture.ar/errores-arca): cada uno tiene la causa y la solución. Una factura rechazada no existe para ARCA: corregí el dato y pedila de nuevo.
+  </Accordion>
+  <Accordion title="Se cortó en el medio y no sé si salió">
+    Antes de pedirla otra vez, preguntale "¿cuál fue mi última factura?" o miralo en [tus facturas](https://www.facture.ar/app/facturacion). El conector está hecho para que un reintento de la misma factura no la duplique. Ver [Reintentar sin duplicar facturas](/es/guides/idempotencia).
+  </Accordion>
+  <Accordion title="Salió con un error">
+    Una factura autorizada no se modifica ni se borra: se corrige con una [nota de crédito](/es/guides/nota-credito-debito).
+  </Accordion>
+  <Accordion title="El link del PDF no abre">
+    El link vence en una hora. Pedile "pasame de nuevo el PDF" y te da uno nuevo.
+  </Accordion>
+</AccordionGroup>
+
+## Escribí mi clave fiscal en el chat
+
+Cambiala en el sitio de ARCA. facture.ar nunca la pide por chat: la cargás en un link de facture.ar, y el asistente no la ve.
+
+## Pedir ayuda
+
+Escribinos desde [facture.ar/soporte](https://www.facture.ar/soporte) o a [hola@facture.ar](mailto:hola@facture.ar) con estos datos:
+
+- Qué asistente usás (Claude, ChatGPT u otro) y si es en la web, la computadora o el celular.
+- El email de tu cuenta de facture.ar.
+- Qué le pediste, qué te contestó y a qué hora fue.
+
+No mandes tu clave fiscal ni tus claves API.

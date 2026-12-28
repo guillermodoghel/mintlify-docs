@@ -1,5 +1,6 @@
 ---
 title: 'Facturar desde Claude, ChatGPT o tu agente de IA'
+sidebarTitle: 'Agentes de IA'
 description: 'Conectá Facturear a Claude, ChatGPT, Cursor o cualquier agente compatible con MCP: creá tu cuenta, configurá tu CUIT en ARCA y emití facturas electrónicas desde el chat.'
 ---
 
@@ -8,7 +9,7 @@ description: 'Conectá Facturear a Claude, ChatGPT, Cursor o cualquier agente co
 Facturear se usa también desde el chat. Lo conectás una vez a Claude, ChatGPT, Cursor o cualquier agente compatible con **MCP** (Model Context Protocol) y después le pedís cosas como:
 
 - "Dame de alta el CUIT 20-12345678-9 y configuralo en ARCA"
-- "Haceme una factura C de $85.000 a Juan Pérez, DNI 30123456, por el servicio de septiembre"
+- "Haceme una factura C de $85.000 a consumidor final por el servicio de septiembre"
 - "¿Cuántas facturas emití este mes y cuánto me queda del plan?"
 
 No hace falta tener cuenta de antemano: si no tenés, la creás en el mismo paso en que conectás el agente.
@@ -51,6 +52,8 @@ Podés ver y desconectar los agentes conectados cuando quieras desde **Configura
 
 ## Conectarlo, paso a paso
 
+Si usás Claude o ChatGPT, cada uno tiene su guía completa: [Conectar con Claude](/es/guides/conectar-claude) y [Conectar con ChatGPT](/es/guides/conectar-chatgpt).
+
 <Tabs>
   <Tab title="Claude">
     Funciona en claude.ai, Claude Desktop y Cowork, en cualquier plan (el plan gratuito admite un conector personalizado).
@@ -74,21 +77,21 @@ Podés ver y desconectar los agentes conectados cuando quieras desde **Configura
   </Tab>
   <Tab title="ChatGPT">
     <Steps>
-      <Step title="Activá el modo desarrollador">
-        En chatgpt.com, tu foto de perfil → **Configuración → Seguridad e inicio de sesión** (Settings → Security and login) y activá **Modo desarrollador** (Developer mode). Por ahora se activa solo desde la web.
+      <Step title="Agregá el servidor">
+        En la web, entrá a [chatgpt.com/plugins](https://chatgpt.com/plugins), tocá **+** y elegí **Add custom MCP server** (agregar un servidor MCP propio).
       </Step>
-      <Step title="Creá el conector">
-        Andá a **Plugins** y tocá **+**. Nombre: `Facturear`. Descripción: `Facturas electrónicas de ARCA`. En **Conexión** (Connection), la URL del servidor MCP: `https://www.facture.ar/api/mcp`. Autenticación: **OAuth**. No pide Client ID ni Secret.
+      <Step title="Completá los datos">
+        Nombre: `Facturear`. Descripción: `Facturas electrónicas de ARCA`. En **Conexión** (Connection), la URL del servidor MCP: `https://www.facture.ar/api/mcp`. Autenticación: **OAuth**. No pide Client ID ni Secret.
       </Step>
       <Step title="Conectá">
-        Creá la conexión, iniciá sesión en Facturear y aprobá el acceso.
+        Aceptá el aviso de riesgo, tocá **Create as a plugin**, iniciá sesión en Facturear y aprobá el acceso.
       </Step>
       <Step title="Usalo en el chat">
-        En un chat nuevo, **+ → Modo desarrollador** y marcá Facturear. Pedile las cosas nombrándolo: "usá Facturear para...".
+        Instalá el plugin que se creó. En un chat nuevo escribí `@`, elegí Facturear y pedile la factura.
       </Step>
     </Steps>
 
-    Necesitás ChatGPT Plus, Pro, Business, Enterprise o Edu: el plan gratuito no admite conectores propios. En Business/Enterprise, si no ves **Modo desarrollador**, lo habilita un admin del workspace.
+    Depende de tu plan de ChatGPT: Free y Go no admiten conectores propios, y en Business, Enterprise y Edu lo habilita un admin del workspace.
   </Tab>
   <Tab title="Claude Code">
     ```bash
@@ -162,11 +165,11 @@ El link vence a los 30 minutos y sirve una sola vez. Si usás un agente en la te
 `create_invoice` acepta además `idempotency_key`: el agente manda un UUID nuevo por factura y, si la llamada falla por red o timeout, la repite con la misma clave; Facturear devuelve la emisión original en vez de emitir otra. `propose_invoice` cumple la misma función con `externalId`. Ver [Reintentar sin duplicar facturas](/es/guides/idempotencia).
 
 <Note>
-  En homologación el agente funciona con cualquier plan, también con Free. Para emitir en **producción** desde el agente necesitás un plan pago (Monotributo, Básica o Pro): con Free, `create_invoice` en producción responde que hace falta un plan. Ver [Cuenta y plan](/es/guides/cuenta-y-plan#planes).
+  En homologación el agente funciona con cualquier plan, también con Free. Para emitir en **producción** desde el agente necesitás un plan pago: con Free, `create_invoice` en producción responde que hace falta un plan. Ver [Cuenta y plan](/es/guides/cuenta-y-plan#planes).
 </Note>
 
 <Tip>
-  Probá primero en **homologación**: el agente emite facturas de prueba, sin valor fiscal. En producción, el agente te confirma importe, receptor y tipo de comprobante antes de emitir.
+  Probá primero en **homologación**: el agente emite facturas de prueba, sin valor fiscal. En producción, si le pedís la factura directo en el chat, antes de emitir devolvemos un resumen con emisor, receptor, tipo e importe, y sale solo cuando lo confirmás. Si sale de un borrador, revisalo antes de pedirle que lo emita.
 </Tip>
 
 ---
@@ -175,7 +178,7 @@ El link vence a los 30 minutos y sirve una sola vez. Si usás un agente en la te
 
 <AccordionGroup>
   <Accordion title="¿Necesito pagar Claude o ChatGPT?">
-    En Claude no: el plan gratuito admite un conector personalizado. En ChatGPT sí: los conectores propios requieren Plus, Pro, Business, Enterprise o Edu, con el modo desarrollador activado.
+    En Claude no: el plan gratuito admite un conector personalizado. En ChatGPT sí: los planes Free y Go no admiten conectores propios.
   </Accordion>
   <Accordion title="¿Qué ve el agente de mi cuenta?">
     Tus CUITs, tu plan y uso, y tus facturas. Nunca tu clave fiscal ni las claves privadas de tus certificados.
@@ -184,6 +187,6 @@ El link vence a los 30 minutos y sirve una sola vez. Si usás un agente en la te
     Desde el panel, en **Configuración → Agentes IA**, tocá **Desconectar** en **Agentes conectados**. El agente pierde el acceso en su próxima llamada. También podés quitarlo desde la configuración de conectores de tu agente.
   </Accordion>
   <Accordion title="Me aparece un error al conectar">
-    Revisá que la URL sea exactamente `https://www.facture.ar/api/mcp` (con `www`) y que no hayas cargado un Client ID o Client Secret. Si sigue fallando, tocá **Necesito ayuda** en el panel (te abre nuestro WhatsApp) o escribinos a [hola@facture.ar](mailto:hola@facture.ar).
+    Revisá que la URL sea exactamente `https://www.facture.ar/api/mcp` (con `www`) y que no hayas cargado un Client ID o Client Secret. Los demás casos están en [Problemas y soluciones](/es/guides/agentes-ia-problemas). Si sigue fallando, tocá **Necesito ayuda** en el panel (te abre nuestro WhatsApp) o escribinos a [hola@facture.ar](mailto:hola@facture.ar).
   </Accordion>
 </AccordionGroup>
