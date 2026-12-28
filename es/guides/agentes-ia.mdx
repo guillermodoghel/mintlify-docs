@@ -148,7 +148,7 @@ El link vence a los 30 minutos y sirve una sola vez. Si usás un agente en la te
 | --- | --- |
 | `get_profile` | Quién está conectado: id de la cuenta y, si están, nombre y email |
 | `get_account` | Plan, uso del mes y estado de cada CUIT |
-| `add_cuit` | Dar de alta un CUIT (lo valida con el padrón de ARCA) |
+| `add_cuit` | Dar de alta un CUIT (lo valida con el padrón de ARCA). En ChatGPT no está: se agrega en la [web](https://www.facture.ar/app/cuits/nuevo) |
 | `setup_cuit` | Configurarlo en ARCA con el link seguro para la clave fiscal |
 | `get_cuit_setup_status` | Ver en qué paso está la configuración |
 | `create_invoice` | Emitir una factura, en homologación o en producción. Espera a ARCA hasta 25 segundos y devuelve el CAE o el motivo del rechazo; si ARCA tarda más, devuelve un `batchId` para seguirla con `get_invoice_batch` |
