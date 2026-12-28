@@ -3,6 +3,39 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "monotributo-2027-nuevas-escalas-categorias-cuotas-2026-12-28",
+   "title": "Monotributo 2027: qué cambia en las escalas, categorías y cuotas",
+   "description": "La tabla vigente del Monotributo se mantiene en enero y en febrero de 2027 se actualizan los topes de facturación y las cuotas de las 11 categorías. Qué revisar y cómo consultar tu situación en ARCA.",
+   "date": "2026-12-28",
+   "category": "monotributo",
+   "category_label": "Monotributo",
+   "impact": "medio",
+   "impact_note": "La forma de emitir comprobantes no cambia, pero conviene revisar en Facturear lo facturado en los últimos 12 meses y compararlo con el tope de tu categoría antes de la recategorización y cuando se publique la nueva tabla de febrero. Así evitás quedar en una categoría que no corresponde o superar el límite del régimen.",
+   "url": "https://docs.facture.ar/es/newsletter/notas/monotributo-2027-nuevas-escalas-categorias-cuotas-2026-12-28"
+  },
+  {
+   "slug": "arca-prorroga-excepcion-percepciones-iva-ganancias-importaci-2026-12-28",
+   "title": "ARCA prorroga hasta junio de 2027 la exclusión de percepciones de IVA y Ganancias en importaciones",
+   "description": "La excepción de percepciones de IVA y Ganancias para la importación de bienes esenciales e insumos MiPyME se extiende hasta el 30 de junio de 2027. Quiénes están alcanzados, qué bienes comprende y cómo impacta en el flujo de fondos.",
+   "date": "2026-12-28",
+   "category": "iva",
+   "category_label": "IVA",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/arca-prorroga-excepcion-percepciones-iva-ganancias-importaci-2026-12-28"
+  },
+  {
+   "slug": "vencimientos-fin-de-ano-2026-arca-igj-arba-agip-2026-12-28",
+   "title": "Vencimientos de fin de año 2026: qué vence esta semana en ARCA, IGJ, ARBA y AGIP",
+   "description": "Guía práctica de las obligaciones que vencen entre el 28 y el 31 de diciembre de 2026: tasa anual de IGJ, planes de pago de ARCA, ARBA y AGIP, rúbrica laboral y balances pendientes.",
+   "date": "2026-12-28",
+   "category": "vencimientos",
+   "category_label": "Vencimientos",
+   "impact": "ninguno",
+   "impact_note": null,
+   "url": "https://docs.facture.ar/es/newsletter/notas/vencimientos-fin-de-ano-2026-arca-igj-arba-agip-2026-12-28"
+  },
+  {
    "slug": "recategorizacion-monotributo-2027-fechas-2026-12-27",
    "title": "Recategorización del Monotributo 2027: cuándo abre y hasta qué día hay tiempo",
    "description": "La recategorización semestral del Monotributo se habilita en enero de 2027, cuando se publique la inflación de diciembre, y vence el 5 de febrero. Qué parámetros revisar y cómo usar tus comprobantes para definir la categoría.",
@@ -848,39 +881,6 @@
    "impact": "ninguno",
    "impact_note": null,
    "url": "https://docs.facture.ar/es/newsletter/notas/arca-reduccion-50-multas-formales-regimen-especial-2026-11-12"
-  },
-  {
-   "slug": "devolucion-iva-rimi-arca-como-pedir-reintegro-2026-11-12",
-   "title": "Devolución de IVA por el RIMI: cómo pedir el reintegro ante ARCA y qué tener en cuenta",
-   "description": "ARCA habilitó el esquema para que las pymes beneficiarias del Régimen de Incentivo para Medianas Inversiones (RIMI) soliciten la devolución del IVA. Requisitos, pasos y cuidados en la registración de compras de bienes de inversión.",
-   "date": "2026-11-12",
-   "category": "iva",
-   "category_label": "IVA",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/devolucion-iva-rimi-arca-como-pedir-reintegro-2026-11-12"
-  },
-  {
-   "slug": "ganancias-2027-actualizacion-minimos-deducciones-escalas-2026-11-11",
-   "title": "Ganancias 2027: cómo se actualizarán los mínimos no imponibles, deducciones y escalas desde enero",
-   "description": "Desde enero de 2027, el mínimo no imponible, las deducciones personales y las escalas de Ganancias se ajustarán por la inflación del segundo semestre de 2026. Qué conceptos cambian, cuándo publicará ARCA los valores y cómo prepararse.",
-   "date": "2026-11-11",
-   "category": "ganancias",
-   "category_label": "Ganancias",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/ganancias-2027-actualizacion-minimos-deducciones-escalas-2026-11-11"
-  },
-  {
-   "slug": "exclusion-monotributo-causales-tres-anos-2026-11-10",
-   "title": "Exclusión del monotributo: las causales que pueden dejarte afuera por 3 años aunque no superes el tope de facturación",
-   "description": "ARCA puede excluir del régimen simplificado a quien no supera el límite de ingresos. Repasamos las causales vinculadas a gastos, depósitos, compras, actividades, locales y precio unitario, y cómo prevenirlas antes de la próxima recategorización.",
-   "date": "2026-11-10",
-   "category": "monotributo",
-   "category_label": "Monotributo",
-   "impact": "medio",
-   "impact_note": "La emisión de comprobantes no cambia, pero lo que facturás con Facturear es la base con la que ARCA compara tus gastos, depósitos y compras. Revisá tu historial de comprobantes antes de recategorizarte para confirmar que tus ingresos declarados sean coherentes con tu movimiento económico real.",
-   "url": "https://docs.facture.ar/es/newsletter/notas/exclusion-monotributo-causales-tres-anos-2026-11-10"
   }
  ]
 }
