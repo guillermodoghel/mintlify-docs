@@ -1,0 +1,102 @@
+---
+title: 'Conectar facture.ar con Claude'
+sidebarTitle: 'Claude'
+description: 'Cómo sumar facture.ar como conector de Claude, qué le podés pedir, qué te pide confirmar, qué datos ve y cómo desconectarlo.'
+---
+
+Con el conector de facture.ar le pedís las facturas a Claude en castellano: arma la factura, te muestra los datos, la emite en ARCA con CAE y te pasa el PDF. Funciona en claude.ai, Claude Desktop, las apps de celular, Cowork y Claude Code.
+
+<Info>
+  **URL del conector:** `https://www.facture.ar/api/mcp`
+</Info>
+
+## Qué necesitás
+
+- **Una cuenta de Claude.** Sirve el plan gratuito, que admite un conector personalizado. En Team o Enterprise lo agrega primero un Owner.
+- **Una cuenta de facture.ar.** Si no tenés, se crea en el mismo paso en que conectás, con 14 días de prueba del plan Pro.
+- **Tu CUIT configurado en ARCA.** Si todavía no lo está, se lo pedís a Claude después de conectar: te da un link para cargar la clave fiscal en facture.ar, fuera del chat.
+
+## Conectarlo
+
+<Tabs>
+  <Tab title="Free, Pro o Max">
+    <Steps>
+      <Step title="Abrí los conectores">
+        Entrá a [claude.ai/customize/connectors](https://claude.ai/customize/connectors) (**Personalizar → Conectores**).
+      </Step>
+      <Step title="Agregá uno personalizado">
+        Tocá **Agregar** y elegí **Agregar conector personalizado** (Add custom connector).
+      </Step>
+      <Step title="Pegá la URL">
+        `https://www.facture.ar/api/mcp`, con `www`. Nombre: `Facturear`. Dejá el inicio de sesión como lo detecta Claude (OAuth) y no completes Client ID ni Client Secret.
+      </Step>
+      <Step title="Iniciá sesión y permití el acceso">
+        Se abre facture.ar: entrás con Google o con un link a tu email, ves qué va a poder hacer Claude y tocás **Permitir**.
+      </Step>
+      <Step title="Activalo en un chat">
+        En un chat, **+ → Conectores** y activá Facturear.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Team o Enterprise">
+    <Steps>
+      <Step title="Un Owner lo agrega para la organización">
+        En [Configuración de la organización → Conectores](https://claude.ai/admin-settings/connectors), **Agregar**, conector personalizado, tipo **Web**, con la URL `https://www.facture.ar/api/mcp`.
+      </Step>
+      <Step title="Cada persona se conecta con su cuenta">
+        En [tus conectores](https://claude.ai/customize/connectors/yours), buscá Facturear, tocá **Conectar** e iniciá sesión en facture.ar.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Claude Code">
+    ```bash
+    claude mcp add --transport http facturear https://www.facture.ar/api/mcp
+    ```
+
+    Después corré `/mcp`, elegí **facturear** y autenticá en el navegador.
+  </Tab>
+</Tabs>
+
+## Probalo
+
+Empezá en homologación, el entorno de pruebas de ARCA: nada de lo que emitas ahí tiene valor fiscal.
+
+- "¿Qué CUITs tengo en Facturear y cuáles ya pueden facturar?"
+- "Emití una factura C de prueba, en homologación, de $10.000 a consumidor final por Servicio de consultoría"
+- "Mostrame mis últimas 5 facturas y decime si ARCA las autorizó"
+- "Pasame el PDF de la última factura"
+- "Armá un borrador de prueba con este pedido, sin emitirlo: 3 sillas a $25.000 cada una, a consumidor final"
+
+## Qué te pide confirmar
+
+Claude te pide permiso antes de usar las herramientas que cambian algo: emitir, mandar un email, dar de alta un CUIT. Las que solo leen, como buscar facturas, pueden correr sin preguntar si vos lo permitís.
+
+Cuando le pedís una factura real directo en el chat hay un paso más, del lado de facture.ar: antes de emitir devolvemos un resumen con emisor, receptor, tipo e importe, y la factura sale solo cuando lo confirmás. Si cambia algún dato, hay que confirmar de nuevo.
+
+Si la factura sale de un **borrador**, ese segundo resumen no aparece: revisá el borrador antes de pedirle que lo emita.
+
+## Qué datos ve Claude
+
+- **Ve lo que le pedís:** tu nombre y email, tus CUITs y su estado, tu plan y el uso del mes, tus facturas, borradores y plantillas.
+- **No ve** tu clave fiscal, tus certificados ni los datos de otras cuentas.
+- El CUIT o DNI del cliente de una factura lo recibe solo si se lo pedís. En un borrador figura el que cargaste.
+
+El detalle, dato por dato, está en la [política de privacidad](https://www.facture.ar/privacy-policy#agentes).
+
+## Desconectarlo
+
+En facture.ar, en **Configuración → Agentes IA**, tocá **Desconectar**: Claude pierde el acceso en su próxima llamada. También podés quitarlo desde los conectores de Claude.
+
+## Si algo no anda
+
+Los casos más comunes están en [Problemas con Claude y ChatGPT](/es/guides/agentes-ia-problemas). Si no lo resolvés, escribinos desde [facture.ar/soporte](https://www.facture.ar/soporte) o a [hola@facture.ar](mailto:hola@facture.ar).
+
+## Recursos relacionados
+
+- [Todas las herramientas del conector](/es/guides/agentes-ia#qué-puede-hacer-el-agente)
+- [Conectar facture.ar con ChatGPT](/es/guides/conectar-chatgpt)
+- [Producción y Testing](/es/guides/entorno-testing)
+
+<Card title="Creá tu cuenta en facture.ar" icon="arrow-right" href="https://www.facture.ar/?utm_source=docs&utm_medium=referral&utm_campaign=guides-conectar-claude&utm_content=card">
+  14 días de prueba del plan Pro, sin tarjeta.
+</Card>
