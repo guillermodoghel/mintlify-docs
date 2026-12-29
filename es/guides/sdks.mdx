@@ -1,12 +1,12 @@
 ---
 title: 'SDK de facturación electrónica ARCA: Node.js, Python, PHP y más'
 sidebarTitle: 'SDK por lenguaje'
-description: 'SDK de código abierto para emitir facturas electrónicas de ARCA con CAE desde Node.js, Python, PHP, .NET, Java, Go, Visual FoxPro, VB6, Delphi y otros lenguajes.'
+description: 'SDK de código abierto para emitir facturas electrónicas de ARCA con CAE desde Node.js, Python, PHP, .NET, Java, Go, Visual FoxPro, VB6, Delphi y otros lenguajes, también en versiones viejas.'
 ---
 
 # SDK para tu lenguaje
 
-Los SDK de Facturear son librerías de código abierto para emitir facturas electrónicas de ARCA desde tu sistema. Hay para 13 lenguajes. Son opcionales: también podés llamar a la [API REST](/es/api-reference/index) con cualquier cliente HTTP.
+Los SDK de Facturear son librerías de código abierto para emitir facturas electrónicas de ARCA desde tu sistema. Hay para 13 lenguajes, y también para [versiones viejas](#versiones-viejas) como PHP 5, Python 2.7 o .NET Framework 4. Son opcionales: también podés llamar a la [API REST](/es/api-reference/index) con cualquier cliente HTTP.
 
 Lo que hacen por vos:
 
@@ -22,13 +22,17 @@ Lo que hacen por vos:
 | Lenguaje | Necesita | Código |
 |---|---|---|
 | [Node.js y TypeScript](#node-js-y-typescript) | Node.js 20 o más nuevo | [facturear-node](https://github.com/facturear/facturear-node) |
+| [Node.js 6 a 18](#node-js-6-a-18) | Node.js 6 o más nuevo | [facturear-node-legacy](https://github.com/facturear/facturear-node-legacy) |
 | [Python](#python) | Python 3.10 o más nuevo | [facturear-python](https://github.com/facturear/facturear-python) |
+| [Python 2.7 a 3.9](#python-2-7-a-3-9) | Python 2.7.9 o más nuevo, o Python 3.4 o más nuevo | [facturear-python-legacy](https://github.com/facturear/facturear-python-legacy) |
 | [PHP](#php) | PHP 8.1 o más nuevo, con `curl` y `json` | [facturear-php](https://github.com/facturear/facturear-php) |
+| [PHP 5.4 a 8.0](#php-5-4-a-8-0) | PHP 5.4 o más nuevo, con `curl` y `json` | [facturear-php-legacy](https://github.com/facturear/facturear-php-legacy) |
 | [.NET](#net) | .NET 8 o más nuevo, o .NET Framework 4.7.2 o más nuevo | [facturear-dotnet](https://github.com/facturear/facturear-dotnet) |
-| [Java](#java) | Java 11 o más nuevo | [facturear-java](https://github.com/facturear/facturear-java) |
+| [.NET Framework, en C# y VB.NET](#net-framework-en-c-y-vb-net) | .NET Framework 3.5 o más nuevo | [facturear-dotnet-framework](https://github.com/facturear/facturear-dotnet-framework) |
+| [Java](#java) | Java 8 o más nuevo | [facturear-java](https://github.com/facturear/facturear-java) |
 | [Kotlin](#kotlin) | Kotlin 2.1 y Java 11, o más nuevos | [facturear-kotlin](https://github.com/facturear/facturear-kotlin) |
 | [Go](#go) | Go 1.21 o más nuevo | [facturear-go](https://github.com/facturear/facturear-go) |
-| [Ruby](#ruby) | Ruby 3.1 o más nuevo | [facturear-ruby](https://github.com/facturear/facturear-ruby) |
+| [Ruby](#ruby) | Ruby 2.3 o más nuevo | [facturear-ruby](https://github.com/facturear/facturear-ruby) |
 | [Rust](#rust) | Rust 1.85 o más nuevo | [facturear-rust](https://github.com/facturear/facturear-rust) |
 | [Swift](#swift) | Swift 6.0 o más nuevo, en macOS 12, iOS 15 o Linux | [facturear-swift](https://github.com/facturear/facturear-swift) |
 | [Visual FoxPro](/es/guides/sistemas-de-escritorio#visual-foxpro) | Visual FoxPro 9 | [facturear-foxpro](https://github.com/facturear/facturear-foxpro) |
@@ -77,7 +81,7 @@ Más ejemplos y todos los métodos: [facturear-node](https://github.com/facturea
 ### Python
 
 ```bash
-pip install "git+https://github.com/facturear/facturear-python@v0.1.0"
+pip install "git+https://github.com/facturear/facturear-python@v0.1.1"
 ```
 
 ```python
@@ -99,7 +103,7 @@ Más ejemplos y todos los métodos: [facturear-python](https://github.com/factur
 
 ```bash
 composer config repositories.facturear vcs https://github.com/facturear/facturear-php
-composer require facturear/facturear:0.1.0
+composer require facturear/facturear:0.1.1
 ```
 
 ```php
@@ -122,7 +126,7 @@ Más ejemplos y todos los métodos: [facturear-php](https://github.com/facturear
 
 ```bash
 git submodule add https://github.com/facturear/facturear-dotnet.git lib/facturear-dotnet
-git -C lib/facturear-dotnet checkout v0.1.1
+git -C lib/facturear-dotnet checkout v0.1.2
 dotnet add MiApp/MiApp.csproj reference lib/facturear-dotnet/src/Facturear/Facturear.csproj
 ```
 
@@ -158,12 +162,12 @@ Más ejemplos y todos los métodos: [facturear-dotnet](https://github.com/factur
   <dependency>
     <groupId>com.github.facturear</groupId>
     <artifactId>facturear-java</artifactId>
-    <version>v0.1.1</version>
+    <version>v0.2.0</version>
   </dependency>
 </dependencies>
 ```
 
-Con Gradle, agregá `maven("https://jitpack.io")` a los repositorios y `implementation("com.github.facturear:facturear-java:v0.1.1")` a las dependencias.
+Con Gradle, agregá `maven("https://jitpack.io")` a los repositorios y `implementation("com.github.facturear:facturear-java:v0.2.0")` a las dependencias.
 
 ```java
 import ar.facture.sdk.*;
@@ -189,7 +193,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.facturear:facturear-kotlin:v0.1.0")
+    implementation("com.github.facturear:facturear-kotlin:v0.1.1")
 }
 ```
 
@@ -252,7 +256,7 @@ Más ejemplos y todos los métodos: [facturear-go](https://github.com/facturear/
 ### Ruby
 
 ```ruby
-gem 'facturear', git: 'https://github.com/facturear/facturear-ruby', tag: 'v0.1.0'
+gem 'facturear', git: 'https://github.com/facturear/facturear-ruby', tag: 'v0.2.0'
 ```
 
 Esa línea va en el `Gemfile`. Después corré `bundle install`.
@@ -329,6 +333,131 @@ print(factura.voucherNumber ?? 0, caeOf(factura)?.code ?? "")
 ```
 
 Más ejemplos y todos los métodos: [facturear-swift](https://github.com/facturear/facturear-swift).
+
+---
+
+## Versiones viejas
+
+Si tu sistema corre en una versión que ya no se actualiza, no hace falta migrarlo para facturar. Estos SDK hacen lo mismo que los de arriba y no tienen dependencias.
+
+El límite lo pone la conexión segura: la API pide TLS 1.2. Si el servidor es demasiado viejo para eso, el error dice qué le falta.
+
+### PHP 5.4 a 8.0
+
+Es un solo archivo. Bajá [el zip](https://github.com/facturear/facturear-php-legacy/archive/refs/tags/v0.1.0.zip) y copiá `facturear.php` a tu proyecto. También se instala con Composer.
+
+```php
+require_once 'facturear.php';
+
+use Facturear\Facturear;
+
+$api = new Facturear(); // lee FACTUREAR_API_KEY
+
+$factura = $api->invoices->createAndWait([
+    'impTotal' => 15000,
+    'description' => 'Clase de guitarra',
+]);
+$autorizacion = \Facturear\caeOf($factura);
+
+echo $factura['voucherNumber'], ' ', $autorizacion['cae'];
+```
+
+Si tu hosting no tiene variables de entorno, guardá la clave en un archivo fuera de la carpeta pública y pasala con `new Facturear($clave)`.
+
+Más ejemplos y todos los métodos: [facturear-php-legacy](https://github.com/facturear/facturear-php-legacy).
+
+### Python 2.7 a 3.9
+
+Es un solo archivo. Bajá [el zip](https://github.com/facturear/facturear-python-legacy/archive/refs/tags/v0.1.0.zip) y copiá `facturear.py` a tu proyecto, o instalalo con `pip`:
+
+```bash
+pip install https://github.com/facturear/facturear-python-legacy/archive/refs/tags/v0.1.0.zip
+```
+
+```python
+from facturear import Facturear, cae_of
+
+api = Facturear()  # lee FACTUREAR_API_KEY
+
+factura = api.invoices.create_and_wait({
+    "impTotal": 15000,
+    "description": "Clase de guitarra",
+})
+
+print("Factura %s, CAE %s" % (factura["voucherNumber"], cae_of(factura).cae))
+```
+
+Más ejemplos y todos los métodos: [facturear-python-legacy](https://github.com/facturear/facturear-python-legacy).
+
+### Node.js 6 a 18
+
+Es un solo archivo. Bajá [el zip](https://github.com/facturear/facturear-node-legacy/archive/refs/tags/v0.1.0.zip) y copiá `facturear.js` a tu proyecto, o instalalo con npm:
+
+```bash
+npm install https://github.com/facturear/facturear-node-legacy/archive/refs/tags/v0.1.0.tar.gz
+```
+
+```js
+const { Facturear, caeOf } = require('facturear-legacy'); // o './facturear', si copiaste el archivo
+
+const api = new Facturear(); // lee FACTUREAR_API_KEY
+
+api.invoices.createAndWait({
+  impTotal: 15000,
+  description: 'Clase de guitarra'
+}).then(factura => {
+  const cae = caeOf(factura);
+  console.log(factura.voucherNumber, cae && cae.cae);
+}).catch(error => {
+  console.error(error.message);
+});
+```
+
+Más ejemplos y todos los métodos: [facturear-node-legacy](https://github.com/facturear/facturear-node-legacy).
+
+### .NET Framework, en C# y VB.NET
+
+Para programas de escritorio, WebForms y consola, desde Visual Studio 2010 y sin NuGet. En C#, bajá [el zip](https://github.com/facturear/facturear-dotnet-framework/archive/refs/tags/v0.1.0.zip) y agregá `src/Facturear.cs` a tu proyecto. En VB.NET, agregá una referencia a [la DLL](https://github.com/facturear/facturear-dotnet-framework/releases/download/v0.1.0/Facturear-dll.zip) de tu versión.
+
+<CodeGroup>
+
+```csharp C#
+using Facturear;
+
+var api = new FacturearClient(); // lee FACTUREAR_API_KEY
+
+var factura = api.Invoices.CreateAndWait(new CreateInvoice
+{
+    ImpTotal = 15000, // con centavos: 15000.50m
+    Description = "Clase de guitarra",
+});
+
+Console.WriteLine("{0} {1}", factura.VoucherNumber, FacturearClient.CaeOf(factura).Code);
+```
+
+```vbnet VB.NET
+Imports Facturear
+
+Dim api As New FacturearClient() ' lee FACTUREAR_API_KEY
+
+' Con centavos: 15000.5D
+Dim factura = api.Invoices.CreateAndWait(New CreateInvoice With {
+    .ImpTotal = 15000,
+    .Description = "Clase de guitarra"
+})
+
+Console.WriteLine("{0} {1}", factura.VoucherNumber, FacturearClient.CaeOf(factura).Code)
+```
+
+</CodeGroup>
+
+La computadora donde corre necesita Windows 7 SP1 o más nuevo y .NET Framework 4.5 o más nuevo instalado, aunque tu proyecto apunte a 4.0. Windows 10 y 11 ya lo traen.
+
+Más ejemplos y todos los métodos: [facturear-dotnet-framework](https://github.com/facturear/facturear-dotnet-framework).
+
+### Java 8 y Ruby 2.3
+
+No tienen un SDK aparte: el de [Java](#java) anda desde Java 8, y el de [Ruby](#ruby), desde Ruby 2.3.
 
 ---
 
