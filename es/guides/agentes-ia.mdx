@@ -117,6 +117,16 @@ Si usás Claude o ChatGPT, cada uno tiene su guía completa: [Conectar con Claud
     }
     ```
 
+    En Gemini CLI, en `~/.gemini/settings.json`, la clave es `httpUrl` en vez de `url`:
+
+    ```json
+    {
+      "mcpServers": {
+        "facturear": { "httpUrl": "https://www.facture.ar/api/mcp" }
+      }
+    }
+    ```
+
     Al primer uso te pide iniciar sesión en Facturear.
 
     **Sin navegador (scripts, servidores):** usá tu [API Key](/es/guides/api-keys) como token: header `Authorization: Bearer TU_API_KEY`. La key de test opera en homologación y la de producción en producción.

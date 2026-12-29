@@ -21,6 +21,10 @@ Integrar Facturear a tu sistema ERP permite emitir facturas electrónicas direct
 
 Tu sistema envía los datos de la factura a `POST https://www.facture.ar/api/invoices`. Facturear la encola, se comunica con ARCA y obtiene el CAE; tu sistema consulta el resultado con el `batchId` que recibió al enviarla.
 
+<Tip>
+  Hay [SDK para 13 lenguajes](/es/guides/sdks) que ya resuelven el envío, los reintentos sin duplicar y la espera del CAE.
+</Tip>
+
 ---
 
 ## Flujo de integración típico
@@ -154,6 +158,10 @@ Para Tango, la integración se hace mediante:
 1. El módulo de **Exportación de Facturación** de Tango
 2. Un script que lee los archivos exportados y llama a la API de Facturear
 3. Un script que importa los resultados (CAE) de vuelta a Tango
+
+### Sistemas de escritorio (Visual FoxPro, VB6, Access, Delphi)
+
+Hay un SDK para cada uno: se copia al proyecto y no necesita certificados, DLL ni componentes de terceros. Ver [Facturar desde un sistema de escritorio](/es/guides/sistemas-de-escritorio).
 
 ### SAP
 

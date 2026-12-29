@@ -1,0 +1,181 @@
+---
+title: 'Factura electrónica desde Visual FoxPro, VB6, Access y Delphi'
+sidebarTitle: 'Visual FoxPro, VB6 y Delphi'
+description: 'Cómo sumar factura electrónica de ARCA con CAE a un sistema de escritorio en Visual FoxPro, Visual Basic 6, Access, Excel o Delphi, sin certificados ni OpenSSL.'
+---
+
+# Facturar desde un sistema de escritorio
+
+Si tu sistema de gestión está hecho en **Visual FoxPro**, **Visual Basic 6**, **Access**, **Excel** o **Delphi**, podés emitir facturas electrónicas de ARCA (ex AFIP) sin reescribirlo. Copiás los archivos del SDK a tu proyecto, cargás una clave y pedís el CAE con una llamada.
+
+## Qué te ahorrás
+
+| Con los web services de ARCA | Con el SDK de Facturear |
+|---|---|
+| Generar, instalar y renovar un certificado por CUIT | El CUIT se conecta una vez en facture.ar |
+| Firmar el pedido al WSAA con OpenSSL o un componente | Una API key |
+| Armar y leer XML | Objetos del lenguaje |
+| Consultar el último número autorizado | La numeración la resuelve Facturear |
+| Averiguar si la factura salió cuando se corta la conexión | El reintento usa la misma clave y no emite otra |
+| Dibujar el PDF con el QR | El PDF se baja o se manda por mail |
+
+## Qué necesitás
+
+- Windows 7 SP1 o más nuevo, con conexión a internet. No hay que instalar ni registrar nada: usa el componente HTTP que ya trae Windows, con TLS 1.2.
+- Una cuenta de Facturear con [tu CUIT conectado](/es/getting-started/index).
+- Una [API key](/es/guides/api-keys). Empezá con la de testing (`test_sk_`): emite facturas de prueba, sin validez fiscal, gratis y sin límite. Para emitir de verdad, cambiala por la de producción (`prod_sk_`), que necesita un plan pago.
+
+La clave se lee de la variable de entorno `FACTUREAR_API_KEY`, o la pasás desde tu configuración.
+
+<Warning>
+  No escribas la clave de producción en el código fuente ni en un ejecutable que repartís a varios clientes. Guardala en la configuración de cada instalación. Una clave puede emitir con cualquier CUIT de su cuenta: si tu sistema lo usan varias empresas, conviene que cada una tenga la suya.
+</Warning>
+
+---
+
+## Visual FoxPro
+
+Para Visual FoxPro 9. Es un solo archivo `.prg`.
+
+1. Bajá [el zip del SDK](https://github.com/facturear/facturear-foxpro/archive/refs/tags/v0.1.0.zip) y copiá `src/facturear.prg` a tu proyecto.
+2. Cargalo donde arranca tu sistema:
+
+```foxpro
+SET PROCEDURE TO facturear ADDITIVE
+```
+
+3. Emití la factura:
+
+```foxpro
+loApi = CREATEOBJECT("Facturear")		&& lee FACTUREAR_API_KEY
+
+loDatos = CREATEOBJECT("FacturearInvoice")
+loDatos.impTotal = 15000
+loDatos.description = "Clase de guitarra"
+
+loFactura = loApi.Invoices.CreateAndWait(loDatos)
+
+loCae = FacturearCaeOf(loFactura)
+? loFactura.voucherNumber, loCae.cae
+STRTOFILE(loApi.Invoices.Pdf(loFactura.id), "factura.pdf")
+```
+
+Si una tabla o un cursor tiene columnas con los nombres de la API (`impTotal`, `docNro`, `clientName`), cada registro ya es una factura:
+
+```foxpro
+loFacturas = CREATEOBJECT("Collection")
+SELECT pendientes
+SCAN
+	SCATTER NAME loFila
+	loFacturas.Add(loFila)
+ENDSCAN
+
+loLote = loApi.Invoices.CreateBatch(loFacturas, "pedidos-2027-01-04")
+loLote = loApi.Batches.Wait(loLote.batchId)
+```
+
+Los errores salen con `THROW`, y el detalle está en `loEx.UserValue`. Todos los métodos y más ejemplos: [facturear-foxpro](https://github.com/facturear/facturear-foxpro).
+
+---
+
+## Visual Basic 6 y VBA
+
+Para Visual Basic 6, y para Access o Excel desde Office 2010, de 32 o 64 bits. Son siete archivos de código, sin DLL, OCX ni referencias.
+
+1. Bajá [el zip del SDK](https://github.com/facturear/facturear-vb6/archive/refs/tags/v0.1.0.zip) y descomprimilo.
+2. En Visual Basic, agregá los siete archivos de `src` con **Proyecto > Agregar archivo**. En Access o Excel, abrí el editor con Alt+F11 y usá **Archivo > Importar archivo**. No copies y pegues el texto, porque se pierden atributos que el código necesita.
+3. Emití la factura:
+
+```vb
+Dim api As New Facturear        ' lee FACTUREAR_API_KEY
+Dim datos As New FacturearJson
+Dim factura As FacturearJson
+
+datos("impTotal") = 15000
+datos("description") = "Clase de guitarra"
+Set factura = api.Invoices.CreateAndWait(datos)
+
+Debug.Print factura("voucherNumber"), CaeOf(factura)("cae")
+```
+
+Con una clave propia, reintentar el mismo pedido no emite otra factura:
+
+```vb
+Set factura = api.Invoices.CreateAndWait(datos, "pedido-" & NumeroDePedido)
+```
+
+Los errores salen con `Err.Raise`, y el detalle está en `api.LastError`. Todos los métodos y más ejemplos: [facturear-vb6](https://github.com/facturear/facturear-vb6).
+
+<Note>
+  Este SDK es nuevo. Sus pruebas automáticas corren en Windows sobre una traducción a VBScript, y todavía no lo probamos en Visual Basic 6, Access ni Excel. Empezá con la clave de testing y, si algo falla, [avisanos](https://github.com/facturear/facturear-vb6/issues).
+</Note>
+
+
+---
+
+## Delphi y Lazarus
+
+Está escrito para Delphi 7 o más nuevo y para Lazarus, de 32 y 64 bits. Es una sola unidad, sin componentes ni DLL de OpenSSL.
+
+1. Bajá [el zip del SDK](https://github.com/facturear/facturear-delphi/archive/refs/tags/v0.1.0.zip), copiá `src/Facturear.pas` a tu proyecto y agregalo.
+2. Sumá `Facturear` al `uses` de la unidad donde facturás.
+3. Emití la factura:
+
+```pascal
+var
+  Api: IFacturear;
+  Datos: IFacturearCreateInvoice;
+  Factura: TFacturearInvoice;
+begin
+  Api := NewFacturear; // lee FACTUREAR_API_KEY
+
+  Datos := NewInvoice;
+  Datos.ImpTotal := 15000;
+  Datos.Description := 'Clase de guitarra';
+
+  Factura := Api.Invoices.CreateAndWait(Datos);
+  WriteLn(Factura.VoucherNumber, ' ', CaeOf(Factura).Cae);
+end;
+```
+
+No hay nada que liberar: son interfaces y records. Cada llamada espera la respuesta, así que en un formulario conviene hacerla desde un `TThread`.
+
+Todos los errores heredan de `EFacturear` y traen la clave para reintentar. Todos los métodos y más ejemplos: [facturear-delphi](https://github.com/facturear/facturear-delphi).
+
+<Note>
+  Sus pruebas automáticas corren en Windows con Free Pascal y Lazarus. Todavía no lo compilamos con Delphi. Empezá con la clave de testing y, si algo falla en tu versión, [avisanos](https://github.com/facturear/facturear-delphi/issues).
+</Note>
+
+
+---
+
+## Si algo falla
+
+- **ARCA rechazó la factura.** El error trae el motivo. Corregila y mandala con una clave de idempotencia nueva. Los códigos más comunes están explicados en [errores de ARCA](https://www.facture.ar/errores-arca).
+- **ARCA tarda.** El SDK espera hasta 60 segundos y avisa. No emitas la factura de nuevo: seguí el lote con el número que trae el error, porque todavía puede salir autorizada.
+- **Se cortó internet o se cerró el programa.** Reintentá con la misma [clave de idempotencia](/es/guides/idempotencia). Lo más simple es usar el número interno de tu comprobante, por ejemplo `pedido-1041`: durante 7 días, el mismo pedido no emite otra factura.
+
+<Tip>
+  Guardá en tu base el `id` de la factura, el número de comprobante y el CAE. Con el `id` podés volver a bajar el PDF o anularla con una nota de crédito.
+</Tip>
+
+---
+
+## Si no querés tocar el sistema
+
+También podés exportar las ventas a un CSV y [facturarlas en lote desde la web](/es/funcionalidades/facturacion-por-lotes), sin programar.
+
+---
+
+## Recursos relacionados
+
+- [SDK para otros lenguajes](/es/guides/sdks)
+- [Integrar un ERP](/es/guides/integracion-erp)
+- [Entorno de testing](/es/guides/entorno-testing)
+- [Referencia de la API](/es/api-reference/index)
+
+---
+
+<Card title="Creá tu clave de prueba gratis" icon="rocket" href="https://www.facture.ar/?utm_source=docs&utm_medium=referral&utm_campaign=guides-sistemas-de-escritorio&utm_content=link">
+  Conectá tu CUIT y emití tu primera factura de prueba, sin costo.
+</Card>
