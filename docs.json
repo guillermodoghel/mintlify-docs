@@ -75,6 +75,7 @@
             "group": "Integraciones",
             "pages": [
               "es/guides/api-keys",
+              "es/guides/sdks",
               "es/guides/idempotencia",
               "es/guides/facturacion-lotes",
               "es/guides/configurar-defaults-cuit",
@@ -90,7 +91,8 @@
               "es/guides/zapier-google-drive",
               "es/guides/monday",
               "es/guides/woocommerce-firewall",
-              "es/guides/integracion-erp"
+              "es/guides/integracion-erp",
+              "es/guides/sistemas-de-escritorio"
             ]
           }
         ]

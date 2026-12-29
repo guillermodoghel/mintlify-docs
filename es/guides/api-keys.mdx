@@ -84,6 +84,8 @@ response = requests.post(
 
 Ver [Primera factura con Facturear](/es/guides/primera-factura) para el cuerpo de `facturaData`.
 
+Si no querés armar los pedidos a mano, hay un [SDK para tu lenguaje](/es/guides/sdks): lee la clave de `FACTUREAR_API_KEY`, reintenta sin duplicar y espera el CAE.
+
 ---
 
 ## Prefijos de API Keys
@@ -161,6 +163,7 @@ Los errores 4xx vienen como `application/problem+json` (RFC 9457) con `type`, `t
 
 ## Recursos relacionados
 
+- [SDK para tu lenguaje](/es/guides/sdks)
 - [Entorno de testing](/es/guides/entorno-testing)
 - [Configurar defaults por CUIT](/es/guides/configurar-defaults-cuit)
 - [Primera factura con Facturear](/es/guides/primera-factura)
