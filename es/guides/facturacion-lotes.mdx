@@ -11,9 +11,9 @@ La **facturación en lotes** te permite emitir múltiples facturas electrónicas
 
 ## Lotes desde el dashboard (CSV)
 
-Si cargás comprobantes con **archivo CSV** desde la web (sin armar integración propia), el flujo, las columnas y el archivo de ejemplo están detallados en **[Facturación por lotes desde la app](/es/funcionalidades/facturacion-por-lotes)**. En la web hay dos caminos: **Cargar CSV** (hasta 500 facturas o 2 MB, pasa por la tabla) y **Subir CSV grande** (hasta 512 MB, unas 4,8 millones de facturas: el archivo se sube una sola vez y lo emitimos en lotes de 500). Ver [Dos formas de subir el CSV](/es/funcionalidades/facturacion-por-lotes#dos-formas-de-subir-el-csv). Incluye la columna opcional **`cbte_fch`**, correlatividad de fechas dentro del lote y contra ARCA.
+Si cargás comprobantes con **archivo CSV** desde la web (sin armar integración propia), el flujo, las columnas y el archivo de ejemplo están detallados en **[Facturación por lotes desde la app](/es/funcionalidades/facturacion-por-lotes)**. En la web se sube en **Subir planilla o comprobantes**: hasta 500 facturas o 2 MB se abre en una tabla para revisarlo, y si es más grande (hasta 512 MB, unas 4,8 millones de facturas) lo emitimos en segundo plano, en lotes de 500. Incluye la columna opcional **`cbte_fch`**, correlatividad de fechas dentro del lote y contra ARCA.
 
-En el dashboard, el lote sale siempre del **CUIT activo** (el que elegiste en el selector del header): el CSV ya no lleva columna de CUIT emisor. El CSV también acepta una columna **`email`** (o `mail`/`correo`): cada factura se manda sola a esa dirección apenas ARCA la autoriza. Y una columna **`nombre`**, que se imprime en la factura: por API es el campo `clientName`.
+En el dashboard, el lote sale siempre de un solo CUIT, el que elegís al subirlo (arranca con el **CUIT activo**): el CSV ya no lleva columna de CUIT emisor. El CSV también acepta una columna **`email`** (o `mail`/`correo`): cada factura se manda sola a esa dirección apenas ARCA la autoriza. Y una columna **`nombre`**, que se imprime en la factura: por API es el campo `clientName`.
 
 Por API no hay CUIT activo: cada ítem indica su emisor con `cuitId` o `cuit` y, si no mandás ninguno, se usa el CUIT por defecto de la cuenta.
 

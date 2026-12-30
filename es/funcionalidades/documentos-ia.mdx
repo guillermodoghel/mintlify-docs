@@ -4,17 +4,13 @@ sidebarTitle: 'Documentos con IA'
 description: 'Subí remitos, pedidos, fotos o planillas Excel, o pegá un texto con tus ventas: la IA arma las facturas y vos elegís si las revisás o se emiten solas.'
 ---
 
-En **Documentos** le das a Facturear lo que ya tenés, como un remito en PDF, la foto de un pedido, tu planilla de ventas en Excel o un texto con las ventas del día, y la IA arma las facturas. Cada factura queda como un **borrador** que revisás y emitís, o se emite sola si todo cierra.
+En **Subir planilla o comprobantes** le das a Facturear lo que ya tenés, como un remito en PDF, la foto de un pedido, tu planilla de ventas en Excel o un texto con las ventas del día, y la IA arma las facturas. Cada factura queda como un **borrador** que revisás y emitís, o se emite sola si todo cierra.
 
 ## Qué podés subir
 
-- **Archivos**: PDF, JPG, PNG, Excel (`.xlsx`) o CSV, de hasta 25 MB cada uno. Podés arrastrar varios juntos o tocar **Elegir archivos**. Las fotos grandes del celular se achican solas antes de subirlas.
+- **Archivos**: PDF, JPG, PNG, Excel (`.xlsx` o `.xls`) o CSV, de hasta 25 MB cada uno. Podés arrastrar varios juntos o tocar **Elegir archivos**. Las fotos grandes del celular se achican solas antes de subirlas.
 - **Google Drive**: con **Conectar Google Drive** autorizás tu cuenta una vez; después, **Desde Google Drive** abre el selector para elegir los archivos.
 - **Texto**: con **Pegar un texto** escribís o pegás un pedido, un mail o la lista de ventas del día, y tocás **Armar facturas**. La IA arma una factura por venta; las que no nombran cliente salen a consumidor final. Si querés otra cosa, escribilo ("todo en una sola factura").
-
-<Note>
-  Las planillas en formato viejo de Excel (`.xls`) no se aceptan. Guardalas como `.xlsx` o CSV.
-</Note>
 
 ## Paso a paso
 
@@ -54,12 +50,12 @@ Además indicás si **Los importes incluyen IVA** y si **Filas con el mismo valo
 Con **Crear plantilla y releer** guardás ese mapeo en una plantilla nueva y la planilla se vuelve a leer con las columnas confirmadas. Las próximas planillas con las mismas columnas se leen solas, sin IA, eligiendo esa plantilla. Si una planilla no tiene alguna columna que la plantilla espera, te avisa con **Faltan columnas en la planilla**.
 
 <Tip>
-  Si ya tenés un CSV en el formato fijo de Facturear (columnas `punto_venta_id`, `concepto_id`, `monto`, etc.), también podés usar [Lotes](/es/funcionalidades/facturacion-por-lotes).
+  Si tu CSV ya usa el [formato de lote](/es/funcionalidades/facturacion-por-lotes) de Facturear (columnas `punto_venta_id`, `concepto_id`, `monto`, etc.), subilo en el mismo lugar: se abre en una tabla para revisarlo, sin IA. Y si preferís escribir las facturas vos, está **Cargar a mano en una tabla**.
 </Tip>
 
 ## Plantillas
 
-Una plantilla le dice a Facturear cómo leer y facturar un tipo de documento. Están en la pestaña **Plantillas** de Documentos. Con **Nueva plantilla** configurás:
+Una plantilla le dice a Facturear cómo leer y facturar un tipo de documento. Están en la pestaña **Plantillas** de **Subir planilla o comprobantes**. Con **Nueva plantilla** configurás:
 
 - **Nombre**, **CUIT que emite** y **Punto de venta** (o el predeterminado del CUIT).
 - **Qué hacer con las facturas de esta plantilla**: **Revisar antes de emitir**, **Confirmar por WhatsApp** (cada factura te llega al WhatsApp con **Facturar** y **Rechazar**; ver [Facturar por WhatsApp](/es/guides/whatsapp)) o **Emitir solas**.
