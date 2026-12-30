@@ -22,7 +22,7 @@ Si tenés más de un CUIT y en el selector de arriba está **Todos los CUITs**, 
     Tenés dos formas, que se pueden combinar:
 
     - **Cargar CSV** (hasta **500 facturas o 2 MB**): subí un archivo `.csv` con el formato de abajo y queda en la tabla. Con **Descargar ejemplo** bajás uno armado con tu punto de venta y tu IVA por defecto. Para archivos más grandes está **Subir CSV grande**, ver [Archivos grandes](#archivos-grandes-más-de-2-mb-o-500-filas).
-    - **Agregar fila**: cargás cada factura en la tabla: **Pto. venta**, **Concepto**, **Receptor** y **Monto**. En el detalle de cada fila (**Descripción, fecha, IVA y tributos**) completás la descripción, a quién mandarle la factura (**Enviar por email a**), la fecha del comprobante, la condición IVA del receptor, la tasa de IVA y los tributos.
+    - **Agregar fila**: cargás cada factura en la tabla: **Pto. venta**, **Concepto**, **Receptor** (documento y nombre) y **Monto**. En el detalle de cada fila (**Descripción, fecha, IVA y tributos**) completás la descripción, a quién mandarle la factura (**Enviar por email a**), la fecha del comprobante, la condición IVA del receptor, la tasa de IVA y los tributos.
 
     Lo que importás del CSV queda en la tabla, así que podés corregir cualquier valor antes de emitir.
   </Step>
@@ -71,6 +71,13 @@ Después de esas columnas:
 
 Los CSV antiguos **sin** la columna `cbte_fch` o **sin** `descripcion` siguen siendo válidos. Los que todavía empiezan con una columna `cuit` también se leen, siempre que todas las filas sean del CUIT elegido arriba; si el archivo es de otro CUIT, la pantalla te avisa y no lo carga. Cambiá el CUIT en el selector o borrá la columna `cuit`.
 
+### Columna nombre
+
+Para que la factura muestre el nombre de tu cliente, agregá una columna `nombre` (también vale `cliente`, `razon_social` o `apellido y nombre`) en cualquier posición. También lo podés completar a mano en la tabla.
+
+- **Con CUIT o CUIL** no hace falta: si la fila no trae nombre, usamos el que figura en ARCA.
+- **Con DNI** ARCA no informa el nombre, así que solo aparece si viene en el archivo. Sin él, la factura muestra el DNI. ARCA la autoriza igual: recibe el documento, no el nombre. La pantalla te avisa cuántas facturas van así antes de emitir.
+
 ### Columna email
 
 Para mandarle cada factura a tu cliente, agregá una columna `email` (también vale `mail` o `correo`) en cualquier posición. Cada factura se envía sola a esa dirección apenas ARCA la autoriza, con el PDF adjunto y el [diseño de mail](/es/guides/diseno-factura#diseño-del-mail) de tu CUIT. Si son varias direcciones, separalas con un espacio (hasta 5 por factura). Las filas sin email no se envían.
@@ -84,11 +91,11 @@ En la tarjeta **Cargar desde CSV** hay dos botones, cada uno con su límite deba
 | Botón | Límite | Qué pasa |
 | --- | --- | --- |
 | **Cargar CSV** | hasta **500 facturas** o **2 MB** | El archivo se lee en tu navegador y queda en la tabla: corregís lo que haga falta, revisás el resumen y emitís un lote. |
-| **Subir CSV grande** | hasta **512 MB**, unas **4,8 millones de facturas** | El archivo se sube entero y lo emitimos nosotros, en lotes de 500. No pasa por la tabla. |
+| **Subir CSV grande** | hasta **512 MB**, unas **4,8 millones de facturas** | El archivo se sube entero y lo emitimos nosotros, en lotes de 500. No pasa por la tabla, salvo que tenga hasta 500 filas y 2 MB. |
 
 La cantidad de facturas es una estimación: suponemos unos **110 bytes por fila**, lo que ocupa una fila típica (consumidor final con IVA, fecha, una descripción corta y un email). 512 MB / 110 bytes ≈ 4,8 millones. Si tus filas son más largas (descripciones extensas, varios emails, tributos), entran menos; el límite real es el tamaño del archivo.
 
-Si con **Cargar CSV** elegís un archivo de más de 2 MB o de más de 500 filas, la pantalla te pasa sola a **Subir CSV grande**. Al lado de los botones, el ícono de información resume cómo hacer lo mismo [por API](#por-api).
+Si con **Cargar CSV** elegís un archivo de más de 2 MB o de más de 500 filas, la pantalla te pasa sola a **Subir CSV grande**. Al revés también: si en **Subir CSV grande** elegís un archivo que entra en la tabla, se carga ahí para que veas las facturas antes de emitirlas. Al lado de los botones, el ícono de información resume cómo hacer lo mismo [por API](#por-api).
 
 ## Archivos grandes (más de 2 MB o 500 filas)
 
@@ -96,7 +103,7 @@ Para un archivo grande (por ejemplo, todas las ventas del mes) tocá **Subir CSV
 
 <Steps>
   <Step title="Elegí el archivo">
-    Un `.csv` de hasta **512 MB**, con el mismo formato de arriba (incluida la columna `email`). Todas las facturas salen del CUIT elegido arriba.
+    Un `.csv` de hasta **512 MB**, con el mismo formato de arriba (incluidas las columnas `nombre` y `email`). Todas las facturas salen del CUIT elegido arriba.
   </Step>
   <Step title="Tocá Emitir las facturas del archivo">
     El archivo se sube directo a nuestro almacenamiento en partes de 10 MB, varias a la vez; si una parte falla se reintenta sola. Mientras sube ves una barra con el porcentaje, cuántos MB van de cuántos, la velocidad y el tiempo que falta. Con **Cancelar** frenás la subida y se descarta lo que ya había subido. **Dejá la pantalla abierta hasta que termine de subir.**
@@ -104,7 +111,7 @@ Para un archivo grande (por ejemplo, todas las ventas del mes) tocá **Subir CSV
     Apenas termina de subir lo leemos en el servidor **de a 500 filas**: cada parte de 500 se encola como **un lote propio**. Desde ese momento podés cerrar la pantalla y sigue solo; al volver a **Subir CSV grande** lo encontrás en **Subidas recientes**.
   </Step>
   <Step title="Seguí el avance">
-    La pantalla muestra qué porcentaje del archivo leímos, cuántas facturas quedaron encoladas, cuántas filas tuvieron error y un link a cada lote creado. Cada factura sigue su curso en el detalle de su lote, como en un lote normal.
+    La pantalla muestra qué porcentaje del archivo leímos, cuántas facturas autorizó y cuántas rechazó ARCA, cuántas filas no se emitieron y el acceso a las facturas (**Ver las facturas**, o un link por lote si son varios). Cada factura sigue su curso en el detalle de su lote, como en un lote normal.
   </Step>
 </Steps>
 
@@ -128,7 +135,7 @@ La fecha efectiva de cada fila es `cbte_fch` si la cargaste; si no, la fecha en 
 
 ## Después de emitir
 
-El procesamiento es **asíncrono**. En **Facturas → Lotes** ves todos tus lotes y, en el detalle de cada uno, el estado de cada factura (pendiente, procesando, completado o con error), el mensaje de ARCA cuando algo falla y el botón **Reintentar** para las que quedaron con error. Cada factura se puede reintentar a mano hasta 5 veces; si sigue fallando, escribinos.
+El procesamiento es **asíncrono**. En **Facturas → Lotes** ves todos tus lotes y, en el detalle de cada uno, el cliente y el estado de cada factura (pendiente, procesando, completado o con error), el mensaje de ARCA cuando algo falla y el botón **Reintentar** para las que quedaron con error. Cada factura se puede reintentar a mano hasta 5 veces; si sigue fallando, escribinos.
 
 Si ARCA no responde a tiempo, puede haber autorizado la factura igual. En ese caso el ítem dice **ARCA no respondió; la factura puede estar autorizada. No la emitas de nuevo: reintentá este ítem.** Al reintentar, Facturear primero le consulta a ARCA si ese número quedó autorizado: si quedó, lo adopta con su CAE en vez de emitir otro, así no hay dos facturas para la misma venta.
 
