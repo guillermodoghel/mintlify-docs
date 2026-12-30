@@ -3,17 +3,25 @@ title: 'Facturación por lotes'
 description: 'Emití muchas facturas de una vez desde la web: subís un CSV o cargás una tabla, revisás el resumen y emitís.'
 ---
 
-Con un lote emitís muchas facturas en una sola carga, sin usar la API. Todas las facturas del lote salen del CUIT elegido en el selector de CUIT de arriba de la pantalla, y cada fila es una factura distinta, con su punto de venta, monto y receptor. Podés subir un CSV o cargar las filas a mano, revisar el resumen y emitir. Después seguís el estado de cada factura en el detalle del lote.
+Con un lote emitís muchas facturas en una sola carga, sin usar la API. Todas las facturas del lote salen del mismo CUIT, y cada fila es una factura distinta, con su punto de venta, monto y receptor. Podés subir un CSV o cargar las filas a mano, revisar el resumen y emitir. Después seguís el estado de cada factura en el detalle del lote.
 
 <Tip>
-  El CSV del lote tiene un formato fijo. Si tus ventas están en tu propia planilla Excel, con tus columnas, usá [Documentos con IA](/es/funcionalidades/documentos-ia): la IA reconoce las columnas por vos.
+  No hace falta que adaptes tu planilla a este formato. Todo se sube en el mismo lugar, **Subir planilla o comprobantes**: si el archivo tiene tus propias columnas, [las reconocemos por vos](/es/funcionalidades/documentos-ia). Este formato sirve si ya lo usás, si tu sistema lo exporta o si son miles de facturas.
 </Tip>
 
 ## Dónde está
 
-En **Facturas**, pestaña **Lotes**, tocá **Nuevo lote**. También está la opción **Nuevo lote** en el botón **Nueva factura** de arriba del menú lateral, y el acceso **Nuevo lote** en **Inicio**.
+En el menú lateral, entrá a **Subir planilla o comprobantes**. También está en el botón **Nueva factura**, en **Inicio** y, como **Subir planilla**, en **Facturas**, pestaña **Lotes**.
 
-Si tenés más de un CUIT y en el selector de arriba está **Todos los CUITs**, la pantalla te pide que elijas uno ahí: el lote se emite con ese CUIT.
+Elegí el **CUIT que emite** y subí el archivo. La pantalla lo reconoce y decide sola qué hacer:
+
+| Archivo | Qué pasa |
+| --- | --- |
+| CSV con el formato de lote, hasta **500 facturas** y **2 MB** | Se abre en una tabla, para que lo revises y corrijas antes de emitir. |
+| CSV con el formato de lote, más grande (hasta **512 MB**) | Te pide confirmar y lo emitimos en segundo plano, en lotes de 500. Ver [Archivos grandes](#archivos-grandes-más-de-2-mb-o-500-filas). |
+| Otra planilla (Excel o CSV con tus columnas), PDF o foto | La leemos y quedan borradores para revisar. Ver [Documentos con IA](/es/funcionalidades/documentos-ia). |
+
+Si elegís una **Plantilla** o subís varios archivos juntos, se leen como borradores.
 
 ## Paso a paso
 
@@ -21,10 +29,10 @@ Si tenés más de un CUIT y en el selector de arriba está **Todos los CUITs**, 
   <Step title="Cargá las facturas">
     Tenés dos formas, que se pueden combinar:
 
-    - **Cargar CSV** (hasta **500 facturas o 2 MB**): subí un archivo `.csv` con el formato de abajo y queda en la tabla. Con **Descargar ejemplo** bajás uno armado con tu punto de venta y tu IVA por defecto. Para archivos más grandes está **Subir CSV grande**, ver [Archivos grandes](#archivos-grandes-más-de-2-mb-o-500-filas).
-    - **Agregar fila**: cargás cada factura en la tabla: **Pto. venta**, **Concepto**, **Receptor** (documento y nombre) y **Monto**. En el detalle de cada fila (**Descripción, fecha, IVA y tributos**) completás la descripción, a quién mandarle la factura (**Enviar por email a**), la fecha del comprobante, la condición IVA del receptor, la tasa de IVA y los tributos.
+    - **Con un archivo**: subí un `.csv` con el formato de abajo en **Subir planilla o comprobantes** y se abre en la tabla.
+    - **A mano**: tocá **Cargar a mano en una tabla** y, con **Agregar fila**, cargás cada factura: **Pto. venta**, **Concepto**, **Receptor** (documento y nombre) y **Monto**. En el detalle de cada fila (**Descripción, fecha, IVA y tributos**) completás la descripción, a quién mandarle la factura (**Enviar por email a**), la fecha del comprobante, la condición IVA del receptor, la tasa de IVA y los tributos.
 
-    Lo que importás del CSV queda en la tabla, así que podés corregir cualquier valor antes de emitir.
+    Lo que importás del CSV queda en la tabla, así que podés corregir cualquier valor antes de emitir. En esa misma pantalla, **Descargar ejemplo** baja un CSV armado con tu punto de venta y tu IVA por defecto.
   </Step>
   <Step title="Tocá Revisar y emitir">
     La pantalla valida todas las filas y marca los errores (punto de venta que el CUIT no tiene habilitado, monto en cero, email inválido, etc.). Si todo está bien, te muestra el **Resumen del lote**: cantidad de facturas, neto, IVA, tributos y **Total a facturar**, y la lista de facturas (con la columna **Se envía a** si alguna lleva email).
@@ -48,9 +56,9 @@ Si al emitir el lote falla por un error que la IA puede corregir, también te pr
 
 ## Formato del CSV
 
-El archivo tiene que tener **una fila de encabezado** y al menos una fila de datos, separado por **comas**. Evitá comas dentro del texto de una celda, o exportá desde Excel o Sheets de forma que no rompa las columnas. El enlace **Formato del archivo** de la pantalla resume lo mismo.
+El archivo tiene que tener **una fila de encabezado** y al menos una fila de datos, separado por **comas**. Evitá comas dentro del texto de una celda, o exportá desde Excel o Sheets de forma que no rompa las columnas. En la tabla, **Nuestro formato de lote** resume lo mismo.
 
-El CSV no lleva el CUIT emisor: todas las filas salen del CUIT elegido arriba. Orden fijo de las primeras columnas:
+El CSV no lleva el CUIT emisor: todas las filas salen del CUIT que elegiste al subirlo. Orden fijo de las primeras columnas:
 
 | Columna | Descripción |
 | --- | --- |
@@ -69,7 +77,7 @@ Después de esas columnas:
 - **`descripcion`** (opcional): texto del comprobante. Si la celda va vacía, se usa el texto por defecto del concepto.
 - **Tributos** (opcional): grupos de **cuatro** columnas repetibles: `tributo_id`, `tributo_alic`, `tributo_base`, `tributo_desc`. Si usás tributos, incluí las columnas `cbte_fch` y `descripcion` aunque estén vacías, para que el orden coincida con el archivo de ejemplo.
 
-Los CSV antiguos **sin** la columna `cbte_fch` o **sin** `descripcion` siguen siendo válidos. Los que todavía empiezan con una columna `cuit` también se leen, siempre que todas las filas sean del CUIT elegido arriba; si el archivo es de otro CUIT, la pantalla te avisa y no lo carga. Cambiá el CUIT en el selector o borrá la columna `cuit`.
+Los CSV antiguos **sin** la columna `cbte_fch` o **sin** `descripcion` siguen siendo válidos. Los que todavía empiezan con una columna `cuit` también se leen, siempre que todas las filas sean del CUIT que emite; si el archivo es de otro CUIT, la pantalla te avisa y no lo carga. Cambiá el CUIT o borrá la columna `cuit`.
 
 ### Columna nombre
 
@@ -84,31 +92,20 @@ Para mandarle cada factura a tu cliente, agregá una columna `email` (también v
 
 Los envíos cuentan para el límite de mails de tu plan y quedan en **Facturas → Mails enviados**. Ver [Enviar una factura por email](/es/guides/enviar-factura-email).
 
-## Dos formas de subir el CSV
-
-En la tarjeta **Cargar desde CSV** hay dos botones, cada uno con su límite debajo:
-
-| Botón | Límite | Qué pasa |
-| --- | --- | --- |
-| **Cargar CSV** | hasta **500 facturas** o **2 MB** | El archivo se lee en tu navegador y queda en la tabla: corregís lo que haga falta, revisás el resumen y emitís un lote. |
-| **Subir CSV grande** | hasta **512 MB**, unas **4,8 millones de facturas** | El archivo se sube entero y lo emitimos nosotros, en lotes de 500. No pasa por la tabla, salvo que tenga hasta 500 filas y 2 MB. |
-
-La cantidad de facturas es una estimación: suponemos unos **110 bytes por fila**, lo que ocupa una fila típica (consumidor final con IVA, fecha, una descripción corta y un email). 512 MB / 110 bytes ≈ 4,8 millones. Si tus filas son más largas (descripciones extensas, varios emails, tributos), entran menos; el límite real es el tamaño del archivo.
-
-Si con **Cargar CSV** elegís un archivo de más de 2 MB o de más de 500 filas, la pantalla te pasa sola a **Subir CSV grande**. Al revés también: si en **Subir CSV grande** elegís un archivo que entra en la tabla, se carga ahí para que veas las facturas antes de emitirlas. Al lado de los botones, el ícono de información resume cómo hacer lo mismo [por API](#por-api).
-
 ## Archivos grandes (más de 2 MB o 500 filas)
 
-Para un archivo grande (por ejemplo, todas las ventas del mes) tocá **Subir CSV grande**.
+Un archivo grande (por ejemplo, todas las ventas del mes) se sube en el mismo lugar, solo y sin plantilla. La pantalla ve que no entra en la tabla y abre la tarjeta **Archivo grande**.
 
 <Steps>
   <Step title="Elegí el archivo">
-    Un `.csv` de hasta **512 MB**, con el mismo formato de arriba (incluidas las columnas `nombre` y `email`). Todas las facturas salen del CUIT elegido arriba.
+    Un `.csv` de hasta **512 MB**, con el mismo formato de arriba (incluidas las columnas `nombre` y `email`). Todas las facturas salen del CUIT elegido en **CUIT que emite**.
+
+    Entran unas **4,8 millones de facturas**. Es una estimación: suponemos unos **110 bytes por fila**, lo que ocupa una fila típica (consumidor final con IVA, fecha, una descripción corta y un email). Si tus filas son más largas, entran menos; el límite real es el tamaño del archivo.
   </Step>
   <Step title="Tocá Emitir las facturas del archivo">
     El archivo se sube directo a nuestro almacenamiento en partes de 10 MB, varias a la vez; si una parte falla se reintenta sola. Mientras sube ves una barra con el porcentaje, cuántos MB van de cuántos, la velocidad y el tiempo que falta. Con **Cancelar** frenás la subida y se descarta lo que ya había subido. **Dejá la pantalla abierta hasta que termine de subir.**
 
-    Apenas termina de subir lo leemos en el servidor **de a 500 filas**: cada parte de 500 se encola como **un lote propio**. Desde ese momento podés cerrar la pantalla y sigue solo; al volver a **Subir CSV grande** lo encontrás en **Subidas recientes**.
+    Apenas termina de subir lo leemos en el servidor **de a 500 filas**: cada parte de 500 se encola como **un lote propio**. Desde ese momento podés cerrar la pantalla y sigue solo; al volver a **Subir planilla o comprobantes** aparece solo mientras siga en curso, y los terminados están en **Ver los que ya subiste**.
   </Step>
   <Step title="Seguí el avance">
     La pantalla muestra qué porcentaje del archivo leímos, cuántas facturas autorizó y cuántas rechazó ARCA, cuántas filas no se emitieron y el acceso a las facturas (**Ver las facturas**, o un link por lote si son varios). Cada factura sigue su curso en el detalle de su lote, como en un lote normal.
@@ -141,8 +138,8 @@ Si ARCA no responde a tiempo, puede haber autorizado la factura igual. En ese ca
 
 ## Límites
 
-- **Cargar CSV**: hasta **500 facturas** o **2 MB**, un lote.
-- **Subir CSV grande**: hasta **512 MB** (unas 4,8 millones de facturas a 110 bytes por fila); se emite en lotes de 500.
+- En la tabla: hasta **500 facturas** o **2 MB**, un lote.
+- En segundo plano: un CSV de hasta **512 MB** (unas 4,8 millones de facturas a 110 bytes por fila); se emite en lotes de 500.
 - Por API: hasta **500** facturas por request.
 - Un lote sale de un solo CUIT, y el punto de venta tiene que estar habilitado para ese CUIT.
 - Cada factura cuenta para el límite de tu plan.
