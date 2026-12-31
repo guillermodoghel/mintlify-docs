@@ -3,6 +3,17 @@
  "url": "https://docs.facture.ar/es/newsletter/index",
  "notes": [
   {
+   "slug": "iibb-caba-agip-prorroga-informar-ingresos-brutos-facturas-2026-12-31",
+   "title": "IIBB CABA: AGIP prorroga el plazo para informar Ingresos Brutos en facturas y tickets a consumidores finales",
+   "description": "La AGIP extendió el plazo para que los comercios porteños discriminen Ingresos Brutos en los comprobantes a consumidores finales. Quiénes están alcanzados y qué conviene revisar en los sistemas de facturación.",
+   "date": "2026-12-31",
+   "category": "iibb",
+   "category_label": "Ingresos Brutos y provincias",
+   "impact": "alto",
+   "impact_note": "Si facturás desde CABA a consumidores finales, la prórroga te da más tiempo para adaptar tus comprobantes a la exposición de Ingresos Brutos. Usalo para revisar alícuotas, puntos de venta y plantillas antes de que la obligación sea exigible.",
+   "url": "https://docs.facture.ar/es/newsletter/notas/iibb-caba-agip-prorroga-informar-ingresos-brutos-facturas-2026-12-31"
+  },
+  {
    "slug": "arca-controles-deducciones-ganancias-siradig-requerimientos--2026-12-30",
    "title": "ARCA intensifica los controles sobre deducciones de Ganancias en SiRADIG: qué hacer ante un requerimiento",
    "description": "ARCA envía cada vez más requerimientos a empleados y empleadores para detectar deducciones de Ganancias mal informadas. Qué se controla, qué respaldo conviene tener y cómo rectificar.",
@@ -870,17 +881,6 @@
    "impact": "ninguno",
    "impact_note": null,
    "url": "https://docs.facture.ar/es/newsletter/notas/arca-suspension-embargos-pymes-compensacion-saldos-2026-11-16"
-  },
-  {
-   "slug": "plan-facilidades-arca-pymes-18-cuotas-2026-11-16",
-   "title": "Plan de facilidades de ARCA para pymes: cómo regularizar deudas en hasta 18 cuotas",
-   "description": "Desde el lunes 16 de noviembre rige un plan de pagos de ARCA para regularizar en hasta 18 cuotas deudas vencidas hasta el 31 de octubre. Qué se sabe, cómo prepararse y qué conviene revisar antes de adherir.",
-   "date": "2026-11-16",
-   "category": "arca",
-   "category_label": "ARCA y procedimientos",
-   "impact": "ninguno",
-   "impact_note": null,
-   "url": "https://docs.facture.ar/es/newsletter/notas/plan-facilidades-arca-pymes-18-cuotas-2026-11-16"
   }
  ]
 }
