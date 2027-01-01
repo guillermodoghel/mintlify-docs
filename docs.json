@@ -288,6 +288,14 @@
             "group": "Archivo",
             "pages": [
               {
+                "group": "Enero 2027",
+                "pages": [
+                  "es/newsletter/archivo/2027-01",
+                  "es/newsletter/notas/feria-fiscal-enero-2027-arca-como-solicitarla-2027-01-01",
+                  "es/newsletter/notas/fondo-asistencia-laboral-2027-obligaciones-arca-2027-01-01"
+                ]
+              },
+              {
                 "group": "Diciembre 2026",
                 "pages": [
                   "es/newsletter/archivo/2026-12",
